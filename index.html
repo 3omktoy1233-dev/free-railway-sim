@@ -74,7 +74,7 @@
         </div>
         <div>
           <h3 class="text-lg font-bold text-white">管理員系統登入</h3>
-          <p class="text-xs text-slate-400">登入後可建立管理員帳號、評分考核與發布 DC 公告</p>
+          <p class="text-xs text-slate-400">登入後可編輯路線圖、建立帳號、評分考核與發布 DC 公告</p>
         </div>
       </div>
 
@@ -106,7 +106,7 @@
         自由鐵路模擬器 <span class="text-amber-400">官方網站</span>
       </h1>
       <p class="text-slate-400 max-w-2xl mx-auto text-sm md:text-base leading-relaxed mb-7">
-        查看最新官方公告、營運路線圖與實習駕駛員資格考核；管理員登入後可建立其他管理員帳號、登記實作評分並同步推播至 Discord。
+        查看最新官方公告、營運路線圖與實習駕駛員資格考核；管理員登入後可手動修改路線圖、建立管理員帳號、登記實作評分並同步推播至 Discord。
       </p>
       <div class="flex flex-wrap justify-center gap-3">
         <a href="#announcements" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-3 rounded-xl transition flex items-center gap-2">
@@ -145,7 +145,7 @@
         </div>
         <h3 class="text-lg font-bold text-white mb-2">自由鐵路模擬器官方網站與駕駛員考核上線！</h3>
         <p class="text-sm text-slate-300 leading-relaxed">
-          本網站已整合官方公告、路線圖、實習駕駛員資格考核（筆試 20 題＋實作評分）及管理員帳號建立功能。
+          本網站已整合官方公告、可手動編輯的路線圖、實習駕駛員資格考核（筆試 20 題＋實作評分）及管理員帳號建立功能。
         </p>
       </article>
       <article data-category="update" class="news-item glass-card rounded-2xl p-5 hover:border-amber-500/40 transition">
@@ -171,53 +171,21 @@
     </div>
   </section>
 
-  <!-- 區塊 2：路線圖 -->
+  <!-- 區塊 2：路線圖（動態渲染） -->
   <section id="roadmap" class="bg-slate-900/60 border-y border-slate-800 py-14">
     <div class="max-w-6xl mx-auto px-4">
-      <div class="mb-8">
-        <div class="text-xs font-bold text-amber-400 tracking-widest uppercase mb-1">ROUTE MAP</div>
-        <h2 class="text-2xl md:text-3xl font-bold text-white">營運路線圖</h2>
-        <p class="text-sm text-slate-400 mt-1">目前開放行駛與規劃中的各條路線與停靠站點</p>
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="text-xs font-bold text-amber-400 tracking-widest uppercase mb-1">ROUTE MAP</div>
+          <h2 class="text-2xl md:text-3xl font-bold text-white">營運路線圖</h2>
+          <p class="text-sm text-slate-400 mt-1">目前開放行駛與規劃中的各條路線與停靠站點（管理員可於後台手動修改）</p>
+        </div>
+        <button id="quick-edit-roadmap-btn" onclick="jumpToRoadmapEditor()" class="hidden bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+          <i class="fa-solid fa-pen-to-square"></i> 手動編輯路線圖
+        </button>
       </div>
 
-      <div class="glass-card rounded-2xl p-6 mb-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-          <div class="flex items-center gap-3">
-            <span class="px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-sm">主線 A</span>
-            <h3 class="text-lg font-bold text-white">中央幹線（北站 — 南站）</h3>
-          </div>
-          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">● 正常營運</span>
-        </div>
-        <div class="overflow-x-auto pb-2">
-          <div class="min-w-[600px] flex items-center justify-between relative px-4 py-4">
-            <div class="absolute left-8 right-8 top-1/2 -translate-y-1/2 h-1.5 bg-amber-500 rounded-full z-0"></div>
-            <div class="relative z-10 flex flex-col items-center gap-2"><span class="w-5 h-5 rounded-full bg-white border-4 border-amber-500 line-dot"></span><span class="text-xs font-bold text-white">自由北站</span><span class="text-[10px] text-slate-400">起點站</span></div>
-            <div class="relative z-10 flex flex-col items-center gap-2"><span class="w-4 h-4 rounded-full bg-amber-400 line-dot"></span><span class="text-xs font-semibold text-slate-200">港灣站</span><span class="text-[10px] text-slate-400">一般停靠</span></div>
-            <div class="relative z-10 flex flex-col items-center gap-2"><span class="w-5 h-5 rounded-full bg-white border-4 border-amber-500 line-dot"></span><span class="text-xs font-bold text-white">中央總站</span><span class="text-[10px] text-amber-400">轉乘樞紐</span></div>
-            <div class="relative z-10 flex flex-col items-center gap-2"><span class="w-4 h-4 rounded-full bg-amber-400 line-dot"></span><span class="text-xs font-semibold text-slate-200">工業區站</span><span class="text-[10px] text-slate-400">一般停靠</span></div>
-            <div class="relative z-10 flex flex-col items-center gap-2"><span class="w-5 h-5 rounded-full bg-white border-4 border-amber-500 line-dot"></span><span class="text-xs font-bold text-white">自由南站</span><span class="text-[10px] text-slate-400">終點站</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="glass-card rounded-2xl p-6">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-          <div class="flex items-center gap-3">
-            <span class="px-3 py-1 rounded-lg bg-sky-500 text-slate-950 font-extrabold text-sm">支線 B</span>
-            <h3 class="text-lg font-bold text-white">海濱延伸線（中央總站 — 觀景站）</h3>
-          </div>
-          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30">● 建設／測試中</span>
-        </div>
-        <div class="overflow-x-auto pb-2">
-          <div class="min-w-[500px] flex items-center justify-between relative px-4 py-4">
-            <div class="absolute left-8 right-8 top-1/2 -translate-y-1/2 h-1.5 bg-sky-500/60 rounded-full border border-dashed border-sky-400 z-0"></div>
-            <div class="relative z-10 flex flex-col items-center gap-2"><span class="w-5 h-5 rounded-full bg-white border-4 border-sky-500 line-dot"></span><span class="text-xs font-bold text-white">中央總站</span><span class="text-[10px] text-sky-400">轉乘起點</span></div>
-            <div class="relative z-10 flex flex-col items-center gap-2"><span class="w-4 h-4 rounded-full bg-sky-400 line-dot"></span><span class="text-xs font-semibold text-slate-200">新市鎮站</span><span class="text-[10px] text-slate-400">測試中</span></div>
-            <div class="relative z-10 flex flex-col items-center gap-2"><span class="w-4 h-4 rounded-full bg-sky-400 line-dot"></span><span class="text-xs font-semibold text-slate-200">燈塔站</span><span class="text-[10px] text-slate-400">規劃中</span></div>
-            <div class="relative z-10 flex flex-col items-center gap-2"><span class="w-5 h-5 rounded-full bg-white border-4 border-sky-500 line-dot"></span><span class="text-xs font-bold text-white">觀景站</span><span class="text-[10px] text-slate-400">終點站</span></div>
-          </div>
-        </div>
-      </div>
+      <div id="roadmap-container" class="space-y-5"></div>
     </div>
   </section>
 
@@ -355,6 +323,35 @@
       </span>
     </div>
 
+    <!-- 手動修改路線圖 -->
+    <div id="roadmap-editor" class="glass-card rounded-2xl p-6 border-amber-500/30 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-route text-amber-400"></i> 路線圖手動編輯器
+          </h3>
+          <p class="text-xs text-slate-400 mt-0.5">可直接修改路線代號、名稱、色票、營運狀態與各站點，儲存後即時更新上方路線圖</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="addRoute()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+            <i class="fa-solid fa-plus"></i> 新增路線
+          </button>
+          <button type="button" onclick="exportRoadmapJSON()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-xs px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+            <i class="fa-solid fa-download"></i> 匯出 JSON
+          </button>
+          <label class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-xs px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-upload"></i> 匯入 JSON
+            <input type="file" accept=".json,application/json" onchange="importRoadmapJSON(event)" class="hidden" />
+          </label>
+          <button type="button" onclick="resetRoadmapDefault()" class="bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30 font-semibold text-xs px-3.5 py-2 rounded-xl transition">
+            恢復預設
+          </button>
+        </div>
+      </div>
+
+      <div id="roadmap-editor-list" class="space-y-4"></div>
+    </div>
+
     <div class="grid lg:grid-cols-2 gap-6">
       <!-- 建立其他管理員帳號 -->
       <div class="glass-card rounded-2xl p-6 border-amber-500/30">
@@ -448,6 +445,308 @@
 
   <script>
     // =========================================
+    // 0. 路線圖資料與手動編輯器
+    // =========================================
+    const ROADMAP_KEY = 'frs_roadmap_routes_v1';
+    const ROUTE_THEMES = {
+      amber: {
+        badge: 'bg-amber-500 text-slate-950',
+        line: 'bg-amber-500',
+        dot: 'bg-amber-400',
+        border: 'border-amber-500',
+        note: 'text-amber-400'
+      },
+      sky: {
+        badge: 'bg-sky-500 text-slate-950',
+        line: 'bg-sky-500/70 border border-dashed border-sky-400',
+        dot: 'bg-sky-400',
+        border: 'border-sky-500',
+        note: 'text-sky-400'
+      },
+      emerald: {
+        badge: 'bg-emerald-500 text-slate-950',
+        line: 'bg-emerald-500',
+        dot: 'bg-emerald-400',
+        border: 'border-emerald-500',
+        note: 'text-emerald-400'
+      },
+      rose: {
+        badge: 'bg-rose-500 text-white',
+        line: 'bg-rose-500',
+        dot: 'bg-rose-400',
+        border: 'border-rose-500',
+        note: 'text-rose-400'
+      },
+      violet: {
+        badge: 'bg-violet-500 text-white',
+        line: 'bg-violet-500',
+        dot: 'bg-violet-400',
+        border: 'border-violet-500',
+        note: 'text-violet-400'
+      }
+    };
+
+    const STATUS_STYLES = {
+      operating: { label: '● 正常營運', cls: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' },
+      testing: { label: '● 建設／測試中', cls: 'bg-amber-500/20 text-amber-400 border-amber-500/30' },
+      planned: { label: '● 規劃中', cls: 'bg-slate-700/60 text-slate-300 border-slate-600' },
+      suspended: { label: '● 暫停營運', cls: 'bg-red-500/20 text-red-400 border-red-500/30' }
+    };
+
+    const DEFAULT_ROUTES = [
+      {
+        id: 'route-a',
+        code: '主線 A',
+        name: '中央幹線（北站 — 南站）',
+        theme: 'amber',
+        status: 'operating',
+        stations: [
+          { name: '自由北站', note: '起點站', major: true },
+          { name: '港灣站', note: '一般停靠', major: false },
+          { name: '中央總站', note: '轉乘樞紐', major: true },
+          { name: '工業區站', note: '一般停靠', major: false },
+          { name: '自由南站', note: '終點站', major: true }
+        ]
+      },
+      {
+        id: 'route-b',
+        code: '支線 B',
+        name: '海濱延伸線（中央總站 — 觀景站）',
+        theme: 'sky',
+        status: 'testing',
+        stations: [
+          { name: '中央總站', note: '轉乘起點', major: true },
+          { name: '新市鎮站', note: '測試中', major: false },
+          { name: '燈塔站', note: '規劃中', major: false },
+          { name: '觀景站', note: '終點站', major: true }
+        ]
+      }
+    ];
+
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getRoutes() {
+      try {
+        const raw = localStorage.getItem(ROADMAP_KEY);
+        if (!raw) return structuredClone(DEFAULT_ROUTES);
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : structuredClone(DEFAULT_ROUTES);
+      } catch (_) {
+        return structuredClone(DEFAULT_ROUTES);
+      }
+    }
+
+    function saveRoutes(routes) {
+      localStorage.setItem(ROADMAP_KEY, JSON.stringify(routes));
+      renderRoadmap();
+      renderRoadmapEditor();
+    }
+
+    function renderRoadmap() {
+      const container = document.getElementById('roadmap-container');
+      const routes = getRoutes();
+      container.innerHTML = routes.map(route => {
+        const theme = ROUTE_THEMES[route.theme] || ROUTE_THEMES.amber;
+        const st = STATUS_STYLES[route.status] || STATUS_STYLES.operating;
+        const stations = Array.isArray(route.stations) && route.stations.length
+          ? route.stations
+          : [{ name: '尚未設定站點', note: '', major: true }];
+        const minWidth = Math.max(460, stations.length * 135);
+
+        const stationNodes = stations.map(s => `
+          <div class="relative z-10 flex flex-col items-center gap-2 shrink-0 px-2">
+            <span class="${s.major ? `w-5 h-5 rounded-full bg-white border-4 ${theme.border}` : `w-4 h-4 rounded-full ${theme.dot}`} line-dot"></span>
+            <span class="text-xs ${s.major ? 'font-bold text-white' : 'font-semibold text-slate-200'} whitespace-nowrap">${escapeHTML(s.name)}</span>
+            <span class="text-[10px] ${s.major ? theme.note : 'text-slate-400'} whitespace-nowrap">${escapeHTML(s.note || '停靠站')}</span>
+          </div>
+        `).join('');
+
+        return `
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <div class="flex items-center gap-3">
+                <span class="px-3 py-1 rounded-lg ${theme.badge} font-extrabold text-sm">${escapeHTML(route.code)}</span>
+                <h3 class="text-lg font-bold text-white">${escapeHTML(route.name)}</h3>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full border ${st.cls}">${st.label}</span>
+            </div>
+            <div class="overflow-x-auto pb-2">
+              <div style="min-width:${minWidth}px" class="flex items-center justify-between relative px-4 py-4">
+                <div class="absolute left-8 right-8 top-1/2 -translate-y-1/2 h-1.5 ${theme.line} rounded-full z-0"></div>
+                ${stationNodes}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderRoadmapEditor() {
+      const editorList = document.getElementById('roadmap-editor-list');
+      if (!editorList) return;
+      const routes = getRoutes();
+
+      editorList.innerHTML = routes.map((route, rIdx) => {
+        const stationRows = (route.stations || []).map((st, sIdx) => `
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
+            <span class="text-[11px] font-mono text-slate-500 w-6 text-center">#${sIdx + 1}</span>
+            <input type="text" value="${escapeHTML(st.name)}" placeholder="站名"
+              onchange="updateStation(${rIdx}, ${sIdx}, 'name', this.value)"
+              class="flex-1 min-w-[120px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-amber-500" />
+            <input type="text" value="${escapeHTML(st.note || '')}" placeholder="備註（例：轉乘樞紐）"
+              onchange="updateStation(${rIdx}, ${sIdx}, 'note', this.value)"
+              class="w-36 bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-amber-500" />
+            <label class="inline-flex items-center gap-1 text-[11px] text-slate-300 shrink-0 cursor-pointer">
+              <input type="checkbox" ${st.major ? 'checked' : ''} onchange="updateStation(${rIdx}, ${sIdx}, 'major', this.checked)" /> 大站
+            </label>
+            <button type="button" onclick="moveStation(${rIdx}, ${sIdx}, -1)" title="上移" class="text-slate-400 hover:text-white px-1.5 py-1"><i class="fa-solid fa-arrow-left text-xs"></i></button>
+            <button type="button" onclick="moveStation(${rIdx}, ${sIdx}, 1)" title="下移" class="text-slate-400 hover:text-white px-1.5 py-1"><i class="fa-solid fa-arrow-right text-xs"></i></button>
+            <button type="button" onclick="deleteStation(${rIdx}, ${sIdx})" title="刪站" class="text-red-400 hover:text-red-300 px-1.5 py-1"><i class="fa-solid fa-trash text-xs"></i></button>
+          </div>
+        `).join('');
+
+        return `
+          <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-3">
+            <div class="grid sm:grid-cols-12 gap-2.5 items-center">
+              <input type="text" value="${escapeHTML(route.code)}" placeholder="代號（例：主線 A）"
+                onchange="updateRoute(${rIdx}, 'code', this.value)"
+                class="sm:col-span-2 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-amber-400 focus:outline-none focus:border-amber-500" />
+              <input type="text" value="${escapeHTML(route.name)}" placeholder="路線名稱"
+                onchange="updateRoute(${rIdx}, 'name', this.value)"
+                class="sm:col-span-5 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500" />
+              <select onchange="updateRoute(${rIdx}, 'theme', this.value)" class="sm:col-span-2 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white">
+                <option value="amber" ${route.theme === 'amber' ? 'selected' : ''}>琥珀金</option>
+                <option value="sky" ${route.theme === 'sky' ? 'selected' : ''}>天空藍</option>
+                <option value="emerald" ${route.theme === 'emerald' ? 'selected' : ''}>翡翠綠</option>
+                <option value="rose" ${route.theme === 'rose' ? 'selected' : ''}>玫瑰紅</option>
+                <option value="violet" ${route.theme === 'violet' ? 'selected' : ''}>紫羅蘭</option>
+              </select>
+              <select onchange="updateRoute(${rIdx}, 'status', this.value)" class="sm:col-span-2 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white">
+                <option value="operating" ${route.status === 'operating' ? 'selected' : ''}>正常營運</option>
+                <option value="testing" ${route.status === 'testing' ? 'selected' : ''}>建設／測試中</option>
+                <option value="planned" ${route.status === 'planned' ? 'selected' : ''}>規劃中</option>
+                <option value="suspended" ${route.status === 'suspended' ? 'selected' : ''}>暫停營運</option>
+              </select>
+              <button type="button" onclick="deleteRoute(${rIdx})" class="sm:col-span-1 bg-red-500/15 hover:bg-red-500/25 text-red-400 border border-red-500/30 rounded-xl py-2 text-xs font-semibold">
+                刪除
+              </button>
+            </div>
+
+            <div class="space-y-2">${stationRows}</div>
+
+            <button type="button" onclick="addStation(${rIdx})" class="bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-semibold px-3 py-1.5 rounded-lg transition inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-plus"></i> 新增停靠站
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addRoute() {
+      const routes = getRoutes();
+      const idx = routes.length + 1;
+      routes.push({
+        id: 'route-' + Date.now(),
+        code: `路線 ${idx}`,
+        name: `新路線（起點 — 終點）`,
+        theme: 'emerald',
+        status: 'planned',
+        stations: [
+          { name: '起點站', note: '起點', major: true },
+          { name: '終點站', note: '終點', major: true }
+        ]
+      });
+      saveRoutes(routes);
+    }
+
+    function deleteRoute(rIdx) {
+      const routes = getRoutes();
+      if (routes.length <= 1) return alert('至少需要保留一條路線。');
+      routes.splice(rIdx, 1);
+      saveRoutes(routes);
+    }
+
+    function updateRoute(rIdx, field, value) {
+      const routes = getRoutes();
+      routes[rIdx][field] = value;
+      saveRoutes(routes);
+    }
+
+    function addStation(rIdx) {
+      const routes = getRoutes();
+      routes[rIdx].stations.push({ name: '新車站', note: '一般停靠', major: false });
+      saveRoutes(routes);
+    }
+
+    function updateStation(rIdx, sIdx, field, value) {
+      const routes = getRoutes();
+      routes[rIdx].stations[sIdx][field] = value;
+      saveRoutes(routes);
+    }
+
+    function moveStation(rIdx, sIdx, delta) {
+      const routes = getRoutes();
+      const stations = routes[rIdx].stations;
+      const target = sIdx + delta;
+      if (target < 0 || target >= stations.length) return;
+      [stations[sIdx], stations[target]] = [stations[target], stations[sIdx]];
+      saveRoutes(routes);
+    }
+
+    function deleteStation(rIdx, sIdx) {
+      const routes = getRoutes();
+      if (routes[rIdx].stations.length <= 1) return alert('每條路線至少需要保留一個站點。');
+      routes[rIdx].stations.splice(sIdx, 1);
+      saveRoutes(routes);
+    }
+
+    function exportRoadmapJSON() {
+      const blob = new Blob([JSON.stringify(getRoutes(), null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'free-railway-sim-roadmap.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importRoadmapJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (!Array.isArray(parsed) || !parsed.length) throw new Error('格式不正確');
+          saveRoutes(parsed);
+          alert('已匯入並更新路線圖！');
+        } catch (_) {
+          alert('JSON 格式錯誤，無法匯入。');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function resetRoadmapDefault() {
+      if (!confirm('確定要將路線圖恢復為預設值嗎？')) return;
+      saveRoutes(structuredClone(DEFAULT_ROUTES));
+    }
+
+    function jumpToRoadmapEditor() {
+      const editor = document.getElementById('roadmap-editor');
+      if (editor) editor.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    renderRoadmap();
+
+    // =========================================
     // 1. 考核題庫（20 題單選，每題 5 分）
     // =========================================
     const EXAM_QUESTIONS = [
@@ -533,13 +832,13 @@
       listEl.innerHTML = admins.map(acc => `
         <div class="flex items-center justify-between bg-slate-950/70 border border-slate-800 rounded-lg px-3 py-2">
           <div>
-            <span class="font-semibold text-white">${acc.name}</span>
-            <span class="text-slate-400 ml-2">(${acc.user})</span>
-            <span class="text-amber-400 ml-2">・${acc.role}</span>
+            <span class="font-semibold text-white">${escapeHTML(acc.name)}</span>
+            <span class="text-slate-400 ml-2">(${escapeHTML(acc.user)})</span>
+            <span class="text-amber-400 ml-2">・${escapeHTML(acc.role)}</span>
           </div>
           ${acc.locked
             ? '<span class="text-slate-500">預設</span>'
-            : `<button onclick="deleteAdmin('${acc.user}')" class="text-red-400 hover:underline">刪除</button>`}
+            : `<button onclick="deleteAdmin('${escapeHTML(acc.user)}')" class="text-red-400 hover:underline">刪除</button>`}
         </div>
       `).join('');
     }
@@ -591,6 +890,7 @@
       const logoutBtn = document.getElementById('logout-btn');
       const badge = document.getElementById('admin-badge');
       const navLink = document.getElementById('nav-admin-link');
+      const quickEditBtn = document.getElementById('quick-edit-roadmap-btn');
 
       if (adminLabel) {
         panel.classList.remove('hidden');
@@ -598,7 +898,9 @@
         logoutBtn.classList.remove('hidden');
         badge.classList.remove('hidden');
         navLink.classList.remove('hidden');
+        quickEditBtn.classList.remove('hidden');
         document.getElementById('admin-name-display').textContent = adminLabel;
+        renderRoadmapEditor();
         renderAdminsList();
         renderExamRecords();
       } else {
@@ -607,6 +909,7 @@
         logoutBtn.classList.add('hidden');
         badge.classList.add('hidden');
         navLink.classList.add('hidden');
+        quickEditBtn.classList.add('hidden');
       }
     }
 
@@ -712,7 +1015,7 @@
         const verdict = avg === null ? '待實作評分' : getVerdict(avg);
         return `
           <tr>
-            <td class="py-2.5 pr-3 font-semibold text-white">${r.name}</td>
+            <td class="py-2.5 pr-3 font-semibold text-white">${escapeHTML(r.name)}</td>
             <td class="py-2.5 pr-3">${r.writtenScore}</td>
             <td class="py-2.5 pr-3">
               <input type="number" min="0" max="100" value="${r.practicalScore ?? ''}" placeholder="0-100"
