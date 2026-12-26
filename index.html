@@ -4,9 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>自由鐵路模擬器｜官方網站</title>
-  <!-- Discord 預覽卡片設定 -->
-  <meta property="og:title" content="自由鐵路模擬器｜官方公告與路線圖">
-  <meta property="og:description" content="查看自由鐵路模擬器最新官方公告、路線圖與即時營運狀態！">
+  <meta property="og:title" content="自由鐵路模擬器｜官方公告、路線圖與駕駛員考核">
+  <meta property="og:description" content="查看自由鐵路模擬器最新官方公告、路線圖、實習駕駛員資格考核與管理員後台！">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#f59e0b">
   <script src="https://cdn.tailwindcss.com"></script>
@@ -31,8 +30,8 @@
 
   <!-- 頂部導覽列 -->
   <header class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur border-b border-slate-800">
-    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-      <a href="#top" class="flex items-center gap-3">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-3 shrink-0">
         <div class="w-9 h-9 rounded-lg bg-amber-500 flex items-center justify-center text-slate-950 font-bold">
           <i class="fa-solid fa-train-subway text-lg"></i>
         </div>
@@ -41,18 +40,19 @@
           <div class="text-[11px] text-amber-400 tracking-wider">FREE RAILWAY SIM</div>
         </div>
       </a>
-      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+      <nav class="hidden lg:flex items-center gap-5 text-sm text-slate-300">
         <a href="#announcements" class="hover:text-amber-400 transition">官方公告</a>
         <a href="#roadmap" class="hover:text-amber-400 transition">路線圖</a>
-        <a id="nav-admin-link" href="#discord-webhook" class="hidden hover:text-amber-400 transition text-amber-400 font-semibold">
+        <a href="#exam" class="hover:text-amber-400 transition">駕駛員考核</a>
+        <a id="nav-admin-link" href="#admin-panel" class="hidden hover:text-amber-400 transition text-amber-400 font-semibold">
           <i class="fa-solid fa-shield-halved mr-1"></i>管理員後台
         </a>
       </nav>
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 shrink-0">
         <span id="admin-badge" class="hidden text-xs bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2.5 py-1 rounded-lg font-medium">
           <i class="fa-solid fa-user-shield mr-1"></i><span id="admin-name-display"></span>
         </span>
-        <button id="login-btn" onclick="openLoginModal()" class="bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-semibold text-sm px-4 py-2 rounded-lg transition flex items-center gap-2">
+        <button id="login-btn" onclick="openLoginModal()" class="bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-semibold text-sm px-3.5 py-2 rounded-lg transition flex items-center gap-2">
           <i class="fa-solid fa-lock"></i> 管理員登入
         </button>
         <button id="logout-btn" onclick="logoutAdmin()" class="hidden bg-red-500/20 hover:bg-red-500/30 text-red-400 border border-red-500/30 font-semibold text-sm px-3 py-2 rounded-lg transition flex items-center gap-1.5">
@@ -62,7 +62,7 @@
     </div>
   </header>
 
-  <!-- 管理員登入彈窗 (Modal) -->
+  <!-- 管理員登入彈窗 -->
   <div id="login-modal" class="hidden fixed inset-0 z-[100] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-card rounded-2xl w-full max-w-md p-6 border-amber-500/40 relative">
       <button onclick="closeLoginModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white">
@@ -74,7 +74,7 @@
         </div>
         <div>
           <h3 class="text-lg font-bold text-white">管理員系統登入</h3>
-          <p class="text-xs text-slate-400">登入後可管理並同步發布公告至 Discord</p>
+          <p class="text-xs text-slate-400">登入後可建立管理員帳號、評分考核與發布 DC 公告</p>
         </div>
       </div>
 
@@ -96,32 +96,35 @@
   </div>
 
   <!-- 首頁橫幅 -->
-  <section id="top" class="relative overflow-hidden border-b border-slate-800 bg-gradient-to-b from-slate-900 to-slate-950 py-16 md:py-20">
+  <section id="top" class="relative overflow-hidden border-b border-slate-800 bg-gradient-to-b from-slate-900 to-slate-950 py-14 md:py-18">
     <div class="max-w-6xl mx-auto px-4 text-center">
-      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-amber-500/15 text-amber-400 border border-amber-500/30 mb-5">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-amber-500/15 text-amber-400 border border-amber-500/30 mb-4">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        官方資訊中心｜營運中
+        官方資訊與考核中心｜營運中
       </span>
       <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight mb-4">
         自由鐵路模擬器 <span class="text-amber-400">官方網站</span>
       </h1>
-      <p class="text-slate-400 max-w-2xl mx-auto text-sm md:text-base leading-relaxed mb-8">
-        掌握最新官方公告、路線圖與站點資訊。管理員登入後可透過本網站將最新公告一鍵同步發布至 Discord 伺服器！
+      <p class="text-slate-400 max-w-2xl mx-auto text-sm md:text-base leading-relaxed mb-7">
+        查看最新官方公告、營運路線圖與實習駕駛員資格考核；管理員登入後可建立其他管理員帳號、登記實作評分並同步推播至 Discord。
       </p>
       <div class="flex flex-wrap justify-center gap-3">
-        <a href="#announcements" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-6 py-3 rounded-xl transition flex items-center gap-2">
-          <i class="fa-solid fa-bullhorn"></i> 查看最新公告
+        <a href="#announcements" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-3 rounded-xl transition flex items-center gap-2">
+          <i class="fa-solid fa-bullhorn"></i> 官方公告
         </a>
-        <a href="#roadmap" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold px-6 py-3 rounded-xl border border-slate-700 transition flex items-center gap-2">
-          <i class="fa-solid fa-route"></i> 瀏覽路線圖
+        <a href="#roadmap" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold px-5 py-3 rounded-xl border border-slate-700 transition flex items-center gap-2">
+          <i class="fa-solid fa-route"></i> 路線圖
+        </a>
+        <a href="#exam" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-5 py-3 rounded-xl transition flex items-center gap-2">
+          <i class="fa-solid fa-clipboard-check"></i> 實習駕駛考核
         </a>
       </div>
     </div>
   </section>
 
   <!-- 區塊 1：官方公告 -->
-  <section id="announcements" class="max-w-6xl mx-auto px-4 py-16 w-full">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+  <section id="announcements" class="max-w-6xl mx-auto px-4 py-14 w-full">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
       <div>
         <div class="text-xs font-bold text-amber-400 tracking-widest uppercase mb-1">ANNOUNCEMENTS</div>
         <h2 class="text-2xl md:text-3xl font-bold text-white">官方公告</h2>
@@ -140,12 +143,11 @@
           <span class="px-2.5 py-0.5 rounded text-xs font-bold bg-red-500/20 text-red-400 border border-red-500/30">置頂・重要</span>
           <span class="text-xs text-slate-400">2026-12-26</span>
         </div>
-        <h3 class="text-lg font-bold text-white mb-2">自由鐵路模擬器官方網站正式上線！</h3>
+        <h3 class="text-lg font-bold text-white mb-2">自由鐵路模擬器官方網站與駕駛員考核上線！</h3>
         <p class="text-sm text-slate-300 leading-relaxed">
-          歡迎來到全新改版的官方網站，現在所有官方公告與路線圖皆統一於此發布，管理員登入後可同步推送至 Discord 官方公告頻道。
+          本網站已整合官方公告、路線圖、實習駕駛員資格考核（筆試 20 題＋實作評分）及管理員帳號建立功能。
         </p>
       </article>
-
       <article data-category="update" class="news-item glass-card rounded-2xl p-5 hover:border-amber-500/40 transition">
         <div class="flex flex-wrap items-center gap-2 mb-2">
           <span class="px-2.5 py-0.5 rounded text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">路線更新</span>
@@ -156,7 +158,6 @@
           已最佳化各主要停靠站的發車號誌時序，請各位司機員於出站前務必確認號誌顯示狀態。
         </p>
       </article>
-
       <article data-category="event" class="news-item glass-card rounded-2xl p-5 hover:border-amber-500/40 transition">
         <div class="flex flex-wrap items-center gap-2 mb-2">
           <span class="px-2.5 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">活動通知</span>
@@ -171,17 +172,16 @@
   </section>
 
   <!-- 區塊 2：路線圖 -->
-  <section id="roadmap" class="bg-slate-900/60 border-y border-slate-800 py-16">
+  <section id="roadmap" class="bg-slate-900/60 border-y border-slate-800 py-14">
     <div class="max-w-6xl mx-auto px-4">
-      <div class="mb-10">
+      <div class="mb-8">
         <div class="text-xs font-bold text-amber-400 tracking-widest uppercase mb-1">ROUTE MAP</div>
         <h2 class="text-2xl md:text-3xl font-bold text-white">營運路線圖</h2>
-        <p class="text-sm text-slate-400 mt-2">目前開放行駛與規劃中的各條路線與停靠站點</p>
+        <p class="text-sm text-slate-400 mt-1">目前開放行駛與規劃中的各條路線與停靠站點</p>
       </div>
 
-      <!-- 路線 1 -->
-      <div class="glass-card rounded-2xl p-6 mb-6">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+      <div class="glass-card rounded-2xl p-6 mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
           <div class="flex items-center gap-3">
             <span class="px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-sm">主線 A</span>
             <h3 class="text-lg font-bold text-white">中央幹線（北站 — 南站）</h3>
@@ -191,38 +191,17 @@
         <div class="overflow-x-auto pb-2">
           <div class="min-w-[600px] flex items-center justify-between relative px-4 py-4">
             <div class="absolute left-8 right-8 top-1/2 -translate-y-1/2 h-1.5 bg-amber-500 rounded-full z-0"></div>
-            <div class="relative z-10 flex flex-col items-center gap-2">
-              <span class="w-5 h-5 rounded-full bg-white border-4 border-amber-500 line-dot"></span>
-              <span class="text-xs font-bold text-white">自由北站</span>
-              <span class="text-[10px] text-slate-400">起點站</span>
-            </div>
-            <div class="relative z-10 flex flex-col items-center gap-2">
-              <span class="w-4 h-4 rounded-full bg-amber-400 line-dot"></span>
-              <span class="text-xs font-semibold text-slate-200">港灣站</span>
-              <span class="text-[10px] text-slate-400">一般停靠</span>
-            </div>
-            <div class="relative z-10 flex flex-col items-center gap-2">
-              <span class="w-5 h-5 rounded-full bg-white border-4 border-amber-500 line-dot"></span>
-              <span class="text-xs font-bold text-white">中央總站</span>
-              <span class="text-[10px] text-amber-400">轉乘樞紐</span>
-            </div>
-            <div class="relative z-10 flex flex-col items-center gap-2">
-              <span class="w-4 h-4 rounded-full bg-amber-400 line-dot"></span>
-              <span class="text-xs font-semibold text-slate-200">工業區站</span>
-              <span class="text-[10px] text-slate-400">一般停靠</span>
-            </div>
-            <div class="relative z-10 flex flex-col items-center gap-2">
-              <span class="w-5 h-5 rounded-full bg-white border-4 border-amber-500 line-dot"></span>
-              <span class="text-xs font-bold text-white">自由南站</span>
-              <span class="text-[10px] text-slate-400">終點站</span>
-            </div>
+            <div class="relative z-10 flex flex-col items-center gap-2"><span class="w-5 h-5 rounded-full bg-white border-4 border-amber-500 line-dot"></span><span class="text-xs font-bold text-white">自由北站</span><span class="text-[10px] text-slate-400">起點站</span></div>
+            <div class="relative z-10 flex flex-col items-center gap-2"><span class="w-4 h-4 rounded-full bg-amber-400 line-dot"></span><span class="text-xs font-semibold text-slate-200">港灣站</span><span class="text-[10px] text-slate-400">一般停靠</span></div>
+            <div class="relative z-10 flex flex-col items-center gap-2"><span class="w-5 h-5 rounded-full bg-white border-4 border-amber-500 line-dot"></span><span class="text-xs font-bold text-white">中央總站</span><span class="text-[10px] text-amber-400">轉乘樞紐</span></div>
+            <div class="relative z-10 flex flex-col items-center gap-2"><span class="w-4 h-4 rounded-full bg-amber-400 line-dot"></span><span class="text-xs font-semibold text-slate-200">工業區站</span><span class="text-[10px] text-slate-400">一般停靠</span></div>
+            <div class="relative z-10 flex flex-col items-center gap-2"><span class="w-5 h-5 rounded-full bg-white border-4 border-amber-500 line-dot"></span><span class="text-xs font-bold text-white">自由南站</span><span class="text-[10px] text-slate-400">終點站</span></div>
           </div>
         </div>
       </div>
 
-      <!-- 路線 2 -->
       <div class="glass-card rounded-2xl p-6">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
           <div class="flex items-center gap-3">
             <span class="px-3 py-1 rounded-lg bg-sky-500 text-slate-950 font-extrabold text-sm">支線 B</span>
             <h3 class="text-lg font-bold text-white">海濱延伸線（中央總站 — 觀景站）</h3>
@@ -232,89 +211,233 @@
         <div class="overflow-x-auto pb-2">
           <div class="min-w-[500px] flex items-center justify-between relative px-4 py-4">
             <div class="absolute left-8 right-8 top-1/2 -translate-y-1/2 h-1.5 bg-sky-500/60 rounded-full border border-dashed border-sky-400 z-0"></div>
-            <div class="relative z-10 flex flex-col items-center gap-2">
-              <span class="w-5 h-5 rounded-full bg-white border-4 border-sky-500 line-dot"></span>
-              <span class="text-xs font-bold text-white">中央總站</span>
-              <span class="text-[10px] text-sky-400">轉乘起點</span>
-            </div>
-            <div class="relative z-10 flex flex-col items-center gap-2">
-              <span class="w-4 h-4 rounded-full bg-sky-400 line-dot"></span>
-              <span class="text-xs font-semibold text-slate-200">新市鎮站</span>
-              <span class="text-[10px] text-slate-400">測試中</span>
-            </div>
-            <div class="relative z-10 flex flex-col items-center gap-2">
-              <span class="w-4 h-4 rounded-full bg-sky-400 line-dot"></span>
-              <span class="text-xs font-semibold text-slate-200">燈塔站</span>
-              <span class="text-[10px] text-slate-400">規劃中</span>
-            </div>
-            <div class="relative z-10 flex flex-col items-center gap-2">
-              <span class="w-5 h-5 rounded-full bg-white border-4 border-sky-500 line-dot"></span>
-              <span class="text-xs font-bold text-white">觀景站</span>
-              <span class="text-[10px] text-slate-400">終點站</span>
-            </div>
+            <div class="relative z-10 flex flex-col items-center gap-2"><span class="w-5 h-5 rounded-full bg-white border-4 border-sky-500 line-dot"></span><span class="text-xs font-bold text-white">中央總站</span><span class="text-[10px] text-sky-400">轉乘起點</span></div>
+            <div class="relative z-10 flex flex-col items-center gap-2"><span class="w-4 h-4 rounded-full bg-sky-400 line-dot"></span><span class="text-xs font-semibold text-slate-200">新市鎮站</span><span class="text-[10px] text-slate-400">測試中</span></div>
+            <div class="relative z-10 flex flex-col items-center gap-2"><span class="w-4 h-4 rounded-full bg-sky-400 line-dot"></span><span class="text-xs font-semibold text-slate-200">燈塔站</span><span class="text-[10px] text-slate-400">規劃中</span></div>
+            <div class="relative z-10 flex flex-col items-center gap-2"><span class="w-5 h-5 rounded-full bg-white border-4 border-sky-500 line-dot"></span><span class="text-xs font-bold text-white">觀景站</span><span class="text-[10px] text-slate-400">終點站</span></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 區塊 3：管理員後台（登入後才會顯示） -->
-  <section id="discord-webhook" class="hidden max-w-4xl mx-auto px-4 py-16 w-full">
-    <div class="glass-card rounded-2xl p-6 md:p-8 border-amber-500/40">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xl">
-            <i class="fa-brands fa-discord"></i>
-          </div>
-          <div>
-            <h2 class="text-xl md:text-2xl font-bold text-white">管理員後台：發布公告到 Discord</h2>
-            <p class="text-xs text-slate-400">已驗證管理員身分，可將公告卡片直接推播至 Discord 並同步新增至上方列表</p>
-          </div>
+  <!-- 區塊 3：實習駕駛員資格考核 -->
+  <section id="exam" class="max-w-6xl mx-auto px-4 py-14 w-full">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+      <div>
+        <div class="text-xs font-bold text-amber-400 tracking-widest uppercase mb-1">DRIVER EXAMINATION</div>
+        <h2 class="text-2xl md:text-3xl font-bold text-white">自由鐵路模擬器｜實習駕駛員資格考核</h2>
+        <p class="text-xs text-slate-400 mt-1">Free Railway Simulator – Trainee Driver Examination</p>
+      </div>
+      <div class="flex items-center gap-3 bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5">
+        <i class="fa-solid fa-stopwatch text-amber-400"></i>
+        <span class="text-xs text-slate-300">剩餘時間：</span>
+        <span id="exam-timer" class="font-mono font-bold text-amber-400">30:00</span>
+      </div>
+    </div>
+
+    <!-- 考核規範概覽 -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-8">
+      <div class="glass-card rounded-xl p-4 text-sm"><span class="text-slate-400">考核對象：</span><strong class="text-white">實習駕駛員</strong></div>
+      <div class="glass-card rounded-xl p-4 text-sm"><span class="text-slate-400">考核方式：</span><strong class="text-white">筆試＋實際操作</strong></div>
+      <div class="glass-card rounded-xl p-4 text-sm"><span class="text-slate-400">筆試題數：</span><strong class="text-white">20 題（每題 5 分）</strong></div>
+      <div class="glass-card rounded-xl p-4 text-sm"><span class="text-slate-400">考試時間：</span><strong class="text-white">30 分鐘</strong></div>
+      <div class="glass-card rounded-xl p-4 text-sm"><span class="text-slate-400">合格分數：</span><strong class="text-emerald-400">80 分</strong></div>
+      <div class="glass-card rounded-xl p-4 text-sm"><span class="text-slate-400">實作考核：</span><strong class="text-white">由正式駕駛教官監考</strong></div>
+    </div>
+
+    <!-- 筆試作答表單 -->
+    <form id="exam-form" class="glass-card rounded-2xl p-6 mb-8 space-y-6">
+      <div class="grid md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">考生名稱 / Discord 帳號 <span class="text-red-400">*</span></label>
+          <input id="candidate-name" type="text" required placeholder="例如：trainee_01" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" />
         </div>
-        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-          ● 已解鎖管理權限
-        </span>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">監考教官（選填）</label>
+          <input id="candidate-instructor" type="text" placeholder="例如：教官王小明" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">成績推播 DC Webhook（選填）</label>
+          <input id="exam-webhook" type="url" placeholder="https://discord.com/api/webhooks/..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" />
+        </div>
       </div>
 
-      <form id="dc-form" class="space-y-4 mt-6">
-        <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Discord 頻道 Webhook 網址 <span class="text-red-400">*</span></label>
-          <input id="webhook-url" type="url" required placeholder="https://discord.com/api/webhooks/..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" />
-          <p class="text-[11px] text-slate-500 mt-1">取得方式：Discord 頻道「編輯頻道」→「整合」→「Webhooks」→「新 Webhook」→「複製 Webhook URL」。</p>
-        </div>
+      <div id="questions-container" class="space-y-5"></div>
 
-        <div class="grid md:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">公告標題 <span class="text-red-400">*</span></label>
-            <input id="ann-title" type="text" required placeholder="例如：12/26 路線維護與更新公告" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">公告分類</label>
-            <select id="ann-category" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
-              <option value="important">重要公告（紅色標籤）</option>
-              <option value="update">路線更新（綠色標籤）</option>
-              <option value="event">活動通知（琥珀橘標籤）</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1.5">公告內容 <span class="text-red-400">*</span></label>
-          <textarea id="ann-content" rows="4" required placeholder="輸入要發布的公告詳細內容..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"></textarea>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
-          <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
-            <input id="ping-everyone" type="checkbox" class="rounded bg-slate-950 border-slate-700 text-amber-500" />
-            發布時標記 @everyone
-          </label>
-          <button type="submit" id="send-btn" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-6 py-2.5 rounded-xl text-sm transition flex items-center gap-2">
-            <i class="fa-solid fa-paper-plane"></i> 立即發布到 DC
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-slate-800">
+        <div id="exam-result" class="text-sm font-semibold text-slate-300">尚未交卷</div>
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="resetExam()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold px-4 py-2.5 rounded-xl transition">
+            重新作答
+          </button>
+          <button type="submit" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold px-6 py-2.5 rounded-xl transition flex items-center gap-2">
+            <i class="fa-solid fa-check-double"></i> 提交筆試並計分
           </button>
         </div>
+      </div>
+    </form>
 
-        <div id="status-msg" class="hidden text-sm rounded-xl px-4 py-3 font-medium"></div>
-      </form>
+    <!-- 第五、六部分：實作考核與資格核發說明 -->
+    <div class="grid lg:grid-cols-2 gap-6">
+      <div class="glass-card rounded-2xl p-6">
+        <h3 class="text-lg font-bold text-white mb-3">第五部分：實際駕駛操作考核</h3>
+        <div class="overflow-x-auto mb-4">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-700 text-slate-400">
+                <th class="py-2">考核項目</th>
+                <th class="py-2 text-right">配分</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800 text-slate-200">
+              <tr><td class="py-2">列車啟動及基本操作</td><td class="py-2 text-right">15 分</td></tr>
+              <tr><td class="py-2">速度控制</td><td class="py-2 text-right">20 分</td></tr>
+              <tr><td class="py-2">號誌辨識</td><td class="py-2 text-right">20 分</td></tr>
+              <tr><td class="py-2">進站及停車準確度</td><td class="py-2 text-right">20 分</td></tr>
+              <tr><td class="py-2">路線熟悉程度</td><td class="py-2 text-right">15 分</td></tr>
+              <tr><td class="py-2">無線電及調度溝通</td><td class="py-2 text-right">10 分</td></tr>
+              <tr class="font-bold text-amber-400"><td class="py-2">總分</td><td class="py-2 text-right">100 分</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="text-xs text-slate-300 space-y-1">
+          <div class="font-semibold text-white mb-1">實作考核流程：</div>
+          <p>1. 接受教官指定列車及路線。</p>
+          <p>2. 完成出車前檢查。</p>
+          <p>3. 向調度員確認發車許可。</p>
+          <p>4. 按照指定路線行駛。</p>
+          <p>5. 正確辨識沿途號誌。</p>
+          <p>6. 完成各站停靠及乘客上下車程序。</p>
+          <p>7. 抵達終點後完成回報。</p>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6">
+        <h3 class="text-lg font-bold text-white mb-3">第六部分：考核結果及資格</h3>
+        <div class="overflow-x-auto mb-4">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-700 text-slate-400">
+                <th class="py-2">成績</th>
+                <th class="py-2 text-right">考核結果</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800 text-slate-200">
+              <tr><td class="py-2">90～100 分</td><td class="py-2 text-right text-emerald-400 font-semibold">優良通過</td></tr>
+              <tr><td class="py-2">80～89 分</td><td class="py-2 text-right text-sky-400 font-semibold">合格通過</td></tr>
+              <tr><td class="py-2">60～79 分</td><td class="py-2 text-right text-amber-400 font-semibold">補考</td></tr>
+              <tr><td class="py-2">60 分以下</td><td class="py-2 text-right text-red-400 font-semibold">不合格</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="text-xs text-slate-300 space-y-1">
+          <div class="font-semibold text-white mb-1">正式資格核發流程：</div>
+          <p>1. 完成筆試</p>
+          <p>2. 完成實際駕駛考核</p>
+          <p>3. 教官提交考核成績</p>
+          <p>4. 管理部門審核</p>
+          <p>5. 核發正式駕駛員身分</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 區塊 4：管理員後台（登入後解鎖） -->
+  <section id="admin-panel" class="hidden max-w-6xl mx-auto px-4 py-14 w-full space-y-8">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="text-xs font-bold text-amber-400 tracking-widest uppercase mb-1">ADMIN PORTAL</div>
+        <h2 class="text-2xl md:text-3xl font-bold text-white">管理員後台</h2>
+      </div>
+      <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+        ● 已解鎖管理權限
+      </span>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-6">
+      <!-- 建立其他管理員帳號 -->
+      <div class="glass-card rounded-2xl p-6 border-amber-500/30">
+        <h3 class="text-lg font-bold text-white mb-1 flex items-center gap-2">
+          <i class="fa-solid fa-user-plus text-amber-400"></i> 建立管理員帳號
+        </h3>
+        <p class="text-xs text-slate-400 mb-4">新增可登入本後台的管理員或教官帳號（儲存於此瀏覽器 localStorage）</p>
+        <form id="create-admin-form" class="space-y-3">
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input id="new-admin-user" type="text" required placeholder="新帳號（例：instructor01）" class="bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" />
+            <input id="new-admin-pass" type="password" required placeholder="新密碼" class="bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input id="new-admin-name" type="text" required placeholder="顯示名稱（例：教官阿哲）" class="bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" />
+            <select id="new-admin-role" class="bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+              <option value="正式駕駛教官">正式駕駛教官</option>
+              <option value="站務管理員">站務管理員</option>
+              <option value="副管理員">副管理員</option>
+            </select>
+          </div>
+          <button type="submit" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm px-5 py-2.5 rounded-xl transition">
+            建立帳號
+          </button>
+          <div id="create-admin-msg" class="hidden text-xs rounded-lg px-3 py-2"></div>
+        </form>
+
+        <div class="mt-5 pt-4 border-t border-slate-800">
+          <div class="text-xs font-semibold text-slate-300 mb-2">現有管理員帳號清單</div>
+          <div id="admin-accounts-list" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- 發布公告到 Discord -->
+      <div class="glass-card rounded-2xl p-6 border-indigo-500/30">
+        <h3 class="text-lg font-bold text-white mb-1 flex items-center gap-2">
+          <i class="fa-brands fa-discord text-indigo-400"></i> 發布公告到 Discord
+        </h3>
+        <p class="text-xs text-slate-400 mb-4">推播公告卡片至 Discord 並同步新增至上方官方公告列表</p>
+        <form id="dc-form" class="space-y-3">
+          <input id="webhook-url" type="url" required placeholder="Discord Webhook 網址（https://discord.com/api/webhooks/...）" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" />
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input id="ann-title" type="text" required placeholder="公告標題" class="bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" />
+            <select id="ann-category" class="bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+              <option value="important">重要公告</option>
+              <option value="update">路線更新</option>
+              <option value="event">活動通知</option>
+            </select>
+          </div>
+          <textarea id="ann-content" rows="3" required placeholder="輸入公告內容..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"></textarea>
+          <div class="flex items-center justify-between">
+            <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+              <input id="ping-everyone" type="checkbox" class="rounded bg-slate-950 border-slate-700" /> 標記 @everyone
+            </label>
+            <button type="submit" id="send-btn" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition">
+              立即發布到 DC
+            </button>
+          </div>
+          <div id="status-msg" class="hidden text-xs rounded-lg px-3 py-2"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- 考核紀錄與實作評分 -->
+    <div class="glass-card rounded-2xl p-6">
+      <h3 class="text-lg font-bold text-white mb-1 flex items-center gap-2">
+        <i class="fa-solid fa-clipboard-list text-emerald-400"></i> 駕駛員考核紀錄與實作評分
+      </h3>
+      <p class="text-xs text-slate-400 mb-4">輸入教官實作分數（0～100）計算總平均，並可同步成績至 Discord</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-700 text-slate-400">
+              <th class="py-2 pr-3">考生</th>
+              <th class="py-2 pr-3">筆試</th>
+              <th class="py-2 pr-3">實作 (0-100)</th>
+              <th class="py-2 pr-3">綜合平均</th>
+              <th class="py-2 pr-3">判定結果</th>
+              <th class="py-2 text-right">操作</th>
+            </tr>
+          </thead>
+          <tbody id="exam-records-body" class="divide-y divide-slate-800 text-slate-200"></tbody>
+        </table>
+      </div>
     </div>
   </section>
 
@@ -325,35 +448,159 @@
 
   <script>
     // =========================================
-    // 管理員帳號設定（請自行修改你的帳號與密碼）
+    // 1. 考核題庫（20 題單選，每題 5 分）
     // =========================================
-    const ADMIN_ACCOUNTS = [
-      { user: 'admin', pass: 'frs2026', name: '總管理員' }
+    const EXAM_QUESTIONS = [
+      { section: '第一部分：鐵路基本知識', q: '1. 列車駕駛員最重要的責任是什麼？', options: { A: '快速抵達終點', B: '確保行車安全', C: '超越其他列車', D: '提高行駛速度' }, answer: 'B' },
+      { section: '第一部分：鐵路基本知識', q: '2. 列車出發前應該先確認什麼？', options: { A: '列車外觀', B: '遊戲人數', C: '列車狀態及行車許可', D: '聊天室訊息' }, answer: 'C' },
+      { section: '第一部分：鐵路基本知識', q: '3. 遇到紅燈號誌時，駕駛員應該怎麼做？', options: { A: '加速通過', B: '停車等待許可', C: '按喇叭通過', D: '慢速通過' }, answer: 'B' },
+      { section: '第一部分：鐵路基本知識', q: '4. 列車進站時應該如何操作？', options: { A: '全速進站', B: '提前減速並停準位置', C: '不需要減速', D: '隨意停靠' }, answer: 'B' },
+      { section: '第一部分：鐵路基本知識', q: '5. 發現前方軌道有障礙物時，應該怎麼做？', options: { A: '繼續行駛', B: '加速通過', C: '立即採取安全措施並通報', D: '忽略障礙物' }, answer: 'C' },
+      { section: '第二部分：行車安全', q: '6. 列車行駛時可以任意超速嗎？', options: { A: '可以', B: '不可以', C: '只要沒人就可以', D: '只在直線路段可以' }, answer: 'B' },
+      { section: '第二部分：行車安全', q: '7. 當列車發生故障時，應該怎麼處理？', options: { A: '強行繼續行駛', B: '停止危險操作並通報管理人員', C: '直接離開遊戲', D: '不用回報' }, answer: 'B' },
+      { section: '第二部分：行車安全', q: '8. 列車尚未取得發車許可時，可以發車嗎？', options: { A: '可以', B: '不可以', C: '看駕駛員心情', D: '只要乘客同意即可' }, answer: 'B' },
+      { section: '第二部分：行車安全', q: '9. 兩列車接近同一軌道區間時，應該如何處理？', options: { A: '互相搶先', B: '依照行車調度指示及安全規定處理', C: '加速離開', D: '任意切換軌道' }, answer: 'B' },
+      { section: '第二部分：行車安全', q: '10. 駕駛員執勤時可以故意干擾其他列車嗎？', options: { A: '可以', B: '不可以', C: '偶爾可以', D: '沒有規定' }, answer: 'B' },
+      { section: '第三部分：情境應變', q: '11. 列車進站時發現月台上仍有乘客尚未完成上下車，應該怎麼做？', options: { A: '立即關門', B: '等候乘客完成上下車', C: '立即發車', D: '加速離站' }, answer: 'B' },
+      { section: '第三部分：情境應變', q: '12. 調度員要求列車暫停行駛時，駕駛員應該？', options: { A: '忽略指示', B: '依指示安全停車', C: '繼續前進', D: '自行更改路線' }, answer: 'B' },
+      { section: '第三部分：情境應變', q: '13. 列車停錯月台時，應該怎麼辦？', options: { A: '直接發車', B: '通報調度員並依指示處理', C: '假裝沒發生', D: '強行倒車' }, answer: 'B' },
+      { section: '第三部分：情境應變', q: '14. 發現其他駕駛員違規行駛時，應該？', options: { A: '跟著違規', B: '記錄情況並通報管理人員', C: '與對方爭吵', D: '不理會' }, answer: 'B' },
+      { section: '第三部分：情境應變', q: '15. 列車行駛途中遇到緊急狀況時，第一原則是？', options: { A: '優先保護列車速度', B: '優先確保人員及行車安全', C: '優先準時抵達', D: '優先完成路線' }, answer: 'B' },
+      { section: '第四部分：駕駛員紀律', q: '16. 實習駕駛員可以未經許可獨立駕駛嗎？', options: { A: '可以', B: '不可以', C: '只要熟悉路線即可', D: '只要有人搭乘即可' }, answer: 'B' },
+      { section: '第四部分：駕駛員紀律', q: '17. 駕駛員執勤時應該遵守什麼？', options: { A: '個人習慣', B: '鐵路規章及調度指示', C: '乘客要求', D: '自行決定' }, answer: 'B' },
+      { section: '第四部分：駕駛員紀律', q: '18. 可以故意撞擊其他列車嗎？', options: { A: '可以', B: '不可以', C: '只在測試時可以', D: '只要道歉即可' }, answer: 'B' },
+      { section: '第四部分：駕駛員紀律', q: '19. 實習期間應該如何對待教官？', options: { A: '不必理會', B: '尊重並配合教學及考核', C: '自行操作', D: '隨意離開' }, answer: 'B' },
+      { section: '第四部分：駕駛員紀律', q: '20. 通過全部考核後，應該如何取得正式駕駛資格？', options: { A: '自行更改身分', B: '等待管理單位審核及核發資格', C: '直接宣布合格', D: '不需要任何程序' }, answer: 'B' }
     ];
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      let currentSection = '';
+      container.innerHTML = EXAM_QUESTIONS.map((item, idx) => {
+        const heading = item.section !== currentSection
+          ? `<h4 class="text-sm font-bold text-amber-400 border-b border-slate-800 pb-1.5 pt-2">${currentSection = item.section}</h4>`
+          : '';
+        const opts = Object.entries(item.options).map(([k, v]) => `
+          <label class="flex items-center gap-2.5 text-sm text-slate-200 cursor-pointer bg-slate-950/60 hover:bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2">
+            <input type="radio" name="q_${idx}" value="${k}" required class="text-amber-500" />
+            <span><strong>${k}.</strong> ${v}</span>
+          </label>
+        `).join('');
+        return `${heading}<div class="space-y-2"><p class="text-sm font-semibold text-white">${item.q}</p><div class="grid sm:grid-cols-2 gap-2">${opts}</div></div>`;
+      }).join('');
+    }
+    renderQuestions();
+
+    // 30 分鐘倒數計時
+    let remainingSec = 30 * 60;
+    const timerEl = document.getElementById('exam-timer');
+    setInterval(() => {
+      if (remainingSec > 0) remainingSec--;
+      const m = String(Math.floor(remainingSec / 60)).padStart(2, '0');
+      const s = String(remainingSec % 60).padStart(2, '0');
+      timerEl.textContent = `${m}:${s}`;
+    }, 1000);
+
+    function resetExam() {
+      document.getElementById('exam-form').reset();
+      document.getElementById('exam-result').textContent = '尚未交卷';
+      remainingSec = 30 * 60;
+    }
+
+    function getVerdict(score) {
+      if (score >= 90) return '優良通過';
+      if (score >= 80) return '合格通過';
+      if (score >= 60) return '補考';
+      return '不合格';
+    }
+
+    // =========================================
+    // 2. 管理員帳號管理（支援建立新帳號）
+    // =========================================
+    const DEFAULT_ADMINS = [
+      { user: 'admin', pass: 'frs2026', name: '總管理員', role: '系統管理員', locked: true }
+    ];
+
+    function getAdmins() {
+      const custom = JSON.parse(localStorage.getItem('frs_custom_admins') || '[]');
+      return [...DEFAULT_ADMINS, ...custom];
+    }
+
+    function renderAdminsList() {
+      const listEl = document.getElementById('admin-accounts-list');
+      if (!listEl) return;
+      const admins = getAdmins();
+      listEl.innerHTML = admins.map(acc => `
+        <div class="flex items-center justify-between bg-slate-950/70 border border-slate-800 rounded-lg px-3 py-2">
+          <div>
+            <span class="font-semibold text-white">${acc.name}</span>
+            <span class="text-slate-400 ml-2">(${acc.user})</span>
+            <span class="text-amber-400 ml-2">・${acc.role}</span>
+          </div>
+          ${acc.locked
+            ? '<span class="text-slate-500">預設</span>'
+            : `<button onclick="deleteAdmin('${acc.user}')" class="text-red-400 hover:underline">刪除</button>`}
+        </div>
+      `).join('');
+    }
+
+    function deleteAdmin(username) {
+      const custom = JSON.parse(localStorage.getItem('frs_custom_admins') || '[]')
+        .filter(a => a.user !== username);
+      localStorage.setItem('frs_custom_admins', JSON.stringify(custom));
+      renderAdminsList();
+    }
+
+    document.getElementById('create-admin-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const user = document.getElementById('new-admin-user').value.trim();
+      const pass = document.getElementById('new-admin-pass').value;
+      const name = document.getElementById('new-admin-name').value.trim();
+      const role = document.getElementById('new-admin-role').value;
+      const msgEl = document.getElementById('create-admin-msg');
+
+      if (getAdmins().some(a => a.user === user)) {
+        msgEl.className = 'text-xs rounded-lg px-3 py-2 bg-red-500/20 text-red-400 border border-red-500/30';
+        msgEl.textContent = '❌ 此帳號已存在，請換一個帳號名稱。';
+        msgEl.classList.remove('hidden');
+        return;
+      }
+
+      const custom = JSON.parse(localStorage.getItem('frs_custom_admins') || '[]');
+      custom.push({ user, pass, name, role, locked: false });
+      localStorage.setItem('frs_custom_admins', JSON.stringify(custom));
+      e.target.reset();
+      renderAdminsList();
+
+      msgEl.className = 'text-xs rounded-lg px-3 py-2 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+      msgEl.textContent = `✅ 已建立管理員帳號「${name} (${user})」。`;
+      msgEl.classList.remove('hidden');
+    });
 
     function openLoginModal() {
       document.getElementById('login-error').classList.add('hidden');
       document.getElementById('login-modal').classList.remove('hidden');
     }
-
     function closeLoginModal() {
       document.getElementById('login-modal').classList.add('hidden');
     }
 
-    function applyAdminUI(adminName) {
-      const panel = document.getElementById('discord-webhook');
+    function applyAdminUI(adminLabel) {
+      const panel = document.getElementById('admin-panel');
       const loginBtn = document.getElementById('login-btn');
       const logoutBtn = document.getElementById('logout-btn');
       const badge = document.getElementById('admin-badge');
       const navLink = document.getElementById('nav-admin-link');
 
-      if (adminName) {
+      if (adminLabel) {
         panel.classList.remove('hidden');
         loginBtn.classList.add('hidden');
         logoutBtn.classList.remove('hidden');
         badge.classList.remove('hidden');
         navLink.classList.remove('hidden');
-        document.getElementById('admin-name-display').textContent = adminName;
+        document.getElementById('admin-name-display').textContent = adminLabel;
+        renderAdminsList();
+        renderExamRecords();
       } else {
         panel.classList.add('hidden');
         loginBtn.classList.remove('hidden');
@@ -371,19 +618,19 @@
       const user = document.getElementById('login-user').value.trim();
       const pass = document.getElementById('login-pass').value;
       const errEl = document.getElementById('login-error');
+      const found = getAdmins().find(acc => acc.user === user && acc.pass === pass);
 
-      const found = ADMIN_ACCOUNTS.find(acc => acc.user === user && acc.pass === pass);
       if (!found) {
         errEl.textContent = '❌ 帳號或密碼錯誤，請重新確認！';
         errEl.classList.remove('hidden');
         return;
       }
-
-      sessionStorage.setItem('frs_admin_name', found.name);
-      applyAdminUI(found.name);
+      const label = `${found.name}（${found.role}）`;
+      sessionStorage.setItem('frs_admin_name', label);
+      applyAdminUI(label);
       closeLoginModal();
-      document.getElementById('login-form').reset();
-      document.getElementById('discord-webhook').scrollIntoView({ behavior: 'smooth' });
+      e.target.reset();
+      document.getElementById('admin-panel').scrollIntoView({ behavior: 'smooth' });
     });
 
     function logoutAdmin() {
@@ -392,6 +639,136 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    // =========================================
+    // 3. 筆試交卷、紀錄與實作評分
+    // =========================================
+    function getRecords() {
+      return JSON.parse(localStorage.getItem('frs_exam_records') || '[]');
+    }
+    function saveRecords(records) {
+      localStorage.setItem('frs_exam_records', JSON.stringify(records));
+    }
+
+    document.getElementById('exam-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      let correct = 0;
+      EXAM_QUESTIONS.forEach((item, idx) => {
+        const chosen = document.querySelector(`input[name="q_${idx}"]:checked`);
+        if (chosen && chosen.value === item.answer) correct++;
+      });
+      const writtenScore = correct * 5;
+      const name = document.getElementById('candidate-name').value.trim();
+      const instructor = document.getElementById('candidate-instructor').value.trim() || '待指派';
+      const webhook = document.getElementById('exam-webhook').value.trim();
+
+      const records = getRecords();
+      const entry = {
+        id: Date.now(),
+        name,
+        instructor,
+        writtenScore,
+        practicalScore: null,
+        webhook
+      };
+      records.unshift(entry);
+      saveRecords(records);
+
+      const resEl = document.getElementById('exam-result');
+      resEl.innerHTML = `筆試得分：<span class="text-amber-400">${writtenScore} / 100</span>（答對 ${correct}/20 題）｜目前狀態：${getVerdict(writtenScore)}（待實作考核）`;
+
+      if (webhook) {
+        try {
+          await fetch(webhook, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              username: '自由鐵路模擬器｜考核中心',
+              embeds: [{
+                title: '📝 實習駕駛員筆試成績通報',
+                color: writtenScore >= 80 ? 0x10b981 : 0xf59e0b,
+                fields: [
+                  { name: '考生', value: name, inline: true },
+                  { name: '筆試成績', value: `${writtenScore} 分 (${correct}/20)`, inline: true },
+                  { name: '監考教官', value: instructor, inline: true }
+                ]
+              }]
+            })
+          });
+        } catch (_) {}
+      }
+      renderExamRecords();
+    });
+
+    function renderExamRecords() {
+      const tbody = document.getElementById('exam-records-body');
+      if (!tbody) return;
+      const records = getRecords();
+      if (!records.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="py-4 text-center text-slate-500">尚無考核紀錄</td></tr>';
+        return;
+      }
+      tbody.innerHTML = records.map(r => {
+        const avg = r.practicalScore === null ? null : Math.round((r.writtenScore + r.practicalScore) / 2);
+        const verdict = avg === null ? '待實作評分' : getVerdict(avg);
+        return `
+          <tr>
+            <td class="py-2.5 pr-3 font-semibold text-white">${r.name}</td>
+            <td class="py-2.5 pr-3">${r.writtenScore}</td>
+            <td class="py-2.5 pr-3">
+              <input type="number" min="0" max="100" value="${r.practicalScore ?? ''}" placeholder="0-100"
+                onchange="updatePractical(${r.id}, this.value)"
+                class="w-20 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-white" />
+            </td>
+            <td class="py-2.5 pr-3">${avg === null ? '-' : avg}</td>
+            <td class="py-2.5 pr-3 font-semibold text-amber-400">${verdict}</td>
+            <td class="py-2.5 text-right space-x-2">
+              ${r.webhook ? `<button onclick="pushScoreDC(${r.id})" class="text-indigo-400 hover:underline">推播 DC</button>` : ''}
+              <button onclick="deleteRecord(${r.id})" class="text-red-400 hover:underline">刪除</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function updatePractical(id, val) {
+      const num = val === '' ? null : Math.max(0, Math.min(100, Number(val)));
+      const records = getRecords().map(r => r.id === id ? { ...r, practicalScore: num } : r);
+      saveRecords(records);
+      renderExamRecords();
+    }
+
+    function deleteRecord(id) {
+      saveRecords(getRecords().filter(r => r.id !== id));
+      renderExamRecords();
+    }
+
+    async function pushScoreDC(id) {
+      const rec = getRecords().find(r => r.id === id);
+      if (!rec || !rec.webhook) return;
+      const avg = rec.practicalScore === null ? rec.writtenScore : Math.round((rec.writtenScore + rec.practicalScore) / 2);
+      await fetch(rec.webhook, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: '自由鐵路模擬器｜考核中心',
+          embeds: [{
+            title: '🚆 實習駕駛員考核最終結果',
+            color: avg >= 80 ? 0x10b981 : 0xef4444,
+            fields: [
+              { name: '考生', value: rec.name, inline: true },
+              { name: '筆試', value: `${rec.writtenScore} 分`, inline: true },
+              { name: '實作', value: rec.practicalScore === null ? '未評分' : `${rec.practicalScore} 分`, inline: true },
+              { name: '判定結果', value: getVerdict(avg), inline: true }
+            ]
+          }]
+        })
+      });
+      alert('已推播考核結果至 Discord！');
+    }
+
+    // =========================================
+    // 4. 公告篩選與 Discord Webhook
+    // =========================================
     function filterNews(cat, btn) {
       document.querySelectorAll('.filter-btn').forEach(b => {
         b.classList.remove('bg-amber-500', 'text-slate-950');
@@ -399,22 +776,14 @@
       });
       btn.classList.remove('bg-slate-800', 'text-slate-300');
       btn.classList.add('bg-amber-500', 'text-slate-950');
-
       document.querySelectorAll('.news-item').forEach(item => {
-        if (cat === 'all' || item.dataset.category === cat) {
-          item.classList.remove('hidden');
-        } else {
-          item.classList.add('hidden');
-        }
+        item.classList.toggle('hidden', cat !== 'all' && item.dataset.category !== cat);
       });
     }
 
     document.getElementById('dc-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!sessionStorage.getItem('frs_admin_name')) {
-        openLoginModal();
-        return;
-      }
+      if (!sessionStorage.getItem('frs_admin_name')) return openLoginModal();
 
       const url = document.getElementById('webhook-url').value.trim();
       const title = document.getElementById('ann-title').value.trim();
@@ -429,11 +798,10 @@
         update: { label: '路線更新', color: 0x10b981, badgeClass: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' },
         event: { label: '活動通知', color: 0xf59e0b, badgeClass: 'bg-amber-500/20 text-amber-400 border-amber-500/30' }
       }[category];
-
       const today = new Date().toISOString().split('T')[0];
 
       btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> 發送中...';
+      btn.textContent = '發送中...';
       status.classList.add('hidden');
 
       try {
@@ -443,16 +811,10 @@
           body: JSON.stringify({
             username: '自由鐵路模擬器｜官方公告',
             content: pingEveryone ? '@everyone' : undefined,
-            embeds: [{
-              title: `【${meta.label}】${title}`,
-              description: content,
-              color: meta.color,
-              footer: { text: `自由鐵路模擬器官方網站 • ${today}` }
-            }]
+            embeds: [{ title: `【${meta.label}】${title}`, description: content, color: meta.color, footer: { text: `自由鐵路模擬器官方網站 • ${today}` } }]
           })
         });
-
-        if (!res.ok) throw new Error('發送失敗，請確認 Webhook 網址是否正確');
+        if (!res.ok) throw new Error('發送失敗，請確認 Webhook 網址');
 
         const article = document.createElement('article');
         article.dataset.category = category;
@@ -470,18 +832,18 @@
         article.querySelector('p').textContent = content;
         document.getElementById('news-list').prepend(article);
 
-        status.className = 'text-sm rounded-xl px-4 py-3 font-medium bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+        status.className = 'text-xs rounded-lg px-3 py-2 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
         status.textContent = '✅ 已成功發布到 Discord 並同步顯示於上方公告列表！';
         status.classList.remove('hidden');
         document.getElementById('ann-title').value = '';
         document.getElementById('ann-content').value = '';
       } catch (err) {
-        status.className = 'text-sm rounded-xl px-4 py-3 font-medium bg-red-500/20 text-red-400 border border-red-500/30';
+        status.className = 'text-xs rounded-lg px-3 py-2 bg-red-500/20 text-red-400 border border-red-500/30';
         status.textContent = '❌ ' + err.message;
         status.classList.remove('hidden');
       } finally {
         btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> 立即發布到 DC';
+        btn.textContent = '立即發布到 DC';
       }
     });
   </script>
