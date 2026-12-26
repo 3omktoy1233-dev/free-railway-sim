@@ -9,6 +9,7 @@
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#f59e0b">
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
     body {
@@ -74,7 +75,7 @@
         </div>
         <div>
           <h3 class="text-lg font-bold text-white">管理員系統登入</h3>
-          <p class="text-xs text-slate-400">登入後可編輯路線圖、建立帳號、評分考核與發布 DC 公告</p>
+          <p class="text-xs text-slate-400">登入後可編輯公告、路線圖、建立帳號、評分考核與發布 DC 公告</p>
         </div>
       </div>
 
@@ -106,7 +107,7 @@
         自由鐵路模擬器 <span class="text-amber-400">官方網站</span>
       </h1>
       <p class="text-slate-400 max-w-2xl mx-auto text-sm md:text-base leading-relaxed mb-7">
-        查看最新官方公告、營運路線圖與實習駕駛員資格考核；管理員登入後可手動修改路線圖、建立管理員帳號、登記實作評分並同步推播至 Discord。
+        查看最新官方公告、營運路線圖與實習駕駛員資格考核；管理員登入後可手動修改公告與路線圖、建立管理員帳號、登記實作評分並同步推播至 Discord。
       </p>
       <div class="flex flex-wrap justify-center gap-3">
         <a href="#announcements" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-3 rounded-xl transition flex items-center gap-2">
@@ -122,53 +123,25 @@
     </div>
   </section>
 
-  <!-- 區塊 1：官方公告 -->
+  <!-- 區塊 1：官方公告（動態渲染） -->
   <section id="announcements" class="max-w-6xl mx-auto px-4 py-14 w-full">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
       <div>
         <div class="text-xs font-bold text-amber-400 tracking-widest uppercase mb-1">ANNOUNCEMENTS</div>
         <h2 class="text-2xl md:text-3xl font-bold text-white">官方公告</h2>
       </div>
-      <div class="flex flex-wrap gap-2" id="filter-buttons">
+      <div class="flex flex-wrap items-center gap-2" id="filter-buttons">
         <button onclick="filterNews('all', this)" class="filter-btn bg-amber-500 text-slate-950 text-xs font-semibold px-3 py-1.5 rounded-lg">全部</button>
         <button onclick="filterNews('important', this)" class="filter-btn bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs font-semibold px-3 py-1.5 rounded-lg">重要公告</button>
         <button onclick="filterNews('update', this)" class="filter-btn bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs font-semibold px-3 py-1.5 rounded-lg">路線更新</button>
         <button onclick="filterNews('event', this)" class="filter-btn bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs font-semibold px-3 py-1.5 rounded-lg">活動通知</button>
+        <button id="quick-edit-news-btn" onclick="jumpToNewsEditor()" class="hidden bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold px-3 py-1.5 rounded-lg transition">
+          <i class="fa-solid fa-pen-to-square mr-1"></i>編輯公告
+        </button>
       </div>
     </div>
 
-    <div class="grid gap-4" id="news-list">
-      <article data-category="important" class="news-item glass-card rounded-2xl p-5 hover:border-amber-500/40 transition">
-        <div class="flex flex-wrap items-center gap-2 mb-2">
-          <span class="px-2.5 py-0.5 rounded text-xs font-bold bg-red-500/20 text-red-400 border border-red-500/30">置頂・重要</span>
-          <span class="text-xs text-slate-400">2026-12-26</span>
-        </div>
-        <h3 class="text-lg font-bold text-white mb-2">自由鐵路模擬器官方網站與駕駛員考核上線！</h3>
-        <p class="text-sm text-slate-300 leading-relaxed">
-          本網站已整合官方公告、可手動編輯的路線圖、實習駕駛員資格考核（筆試 20 題＋實作評分）及管理員帳號建立功能。
-        </p>
-      </article>
-      <article data-category="update" class="news-item glass-card rounded-2xl p-5 hover:border-amber-500/40 transition">
-        <div class="flex flex-wrap items-center gap-2 mb-2">
-          <span class="px-2.5 py-0.5 rounded text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">路線更新</span>
-          <span class="text-xs text-slate-400">2026-12-20</span>
-        </div>
-        <h3 class="text-lg font-bold text-white mb-2">主線號誌系統與車站月台資訊調整</h3>
-        <p class="text-sm text-slate-300 leading-relaxed">
-          已最佳化各主要停靠站的發車號誌時序，請各位司機員於出站前務必確認號誌顯示狀態。
-        </p>
-      </article>
-      <article data-category="event" class="news-item glass-card rounded-2xl p-5 hover:border-amber-500/40 transition">
-        <div class="flex flex-wrap items-center gap-2 mb-2">
-          <span class="px-2.5 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">活動通知</span>
-          <span class="text-xs text-slate-400">2026-12-15</span>
-        </div>
-        <h3 class="text-lg font-bold text-white mb-2">週末聯合調度運行活動開放報名</h3>
-        <p class="text-sm text-slate-300 leading-relaxed">
-          欲參與本次聯合運行活動的駕駛員與調度員，請密切留意 Discord 伺服器內的排班公告。
-        </p>
-      </article>
-    </div>
+    <div class="grid gap-4" id="news-list"></div>
   </section>
 
   <!-- 區塊 2：路線圖（動態渲染） -->
@@ -204,7 +177,6 @@
       </div>
     </div>
 
-    <!-- 考核規範概覽 -->
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-8">
       <div class="glass-card rounded-xl p-4 text-sm"><span class="text-slate-400">考核對象：</span><strong class="text-white">實習駕駛員</strong></div>
       <div class="glass-card rounded-xl p-4 text-sm"><span class="text-slate-400">考核方式：</span><strong class="text-white">筆試＋實際操作</strong></div>
@@ -214,7 +186,6 @@
       <div class="glass-card rounded-xl p-4 text-sm"><span class="text-slate-400">實作考核：</span><strong class="text-white">由正式駕駛教官監考</strong></div>
     </div>
 
-    <!-- 筆試作答表單 -->
     <form id="exam-form" class="glass-card rounded-2xl p-6 mb-8 space-y-6">
       <div class="grid md:grid-cols-3 gap-4">
         <div>
@@ -246,7 +217,6 @@
       </div>
     </form>
 
-    <!-- 第五、六部分：實作考核與資格核發說明 -->
     <div class="grid lg:grid-cols-2 gap-6">
       <div class="glass-card rounded-2xl p-6">
         <h3 class="text-lg font-bold text-white mb-3">第五部分：實際駕駛操作考核</h3>
@@ -323,6 +293,45 @@
       </span>
     </div>
 
+    <!-- 官方公告管理（新增／修改／刪除／置頂） -->
+    <div id="news-editor" class="glass-card rounded-2xl p-6 border-amber-500/30 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-bullhorn text-amber-400"></i> 官方公告管理（可修改現有公告）
+          </h3>
+          <p class="text-xs text-slate-400 mt-0.5">新增或修改公告標題、分類、日期、置頂狀態與內容，儲存後即時更新上方公告區</p>
+        </div>
+        <button type="button" onclick="resetNewsForm()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold px-3.5 py-2 rounded-xl transition">
+          清空表單／改為新增
+        </button>
+      </div>
+
+      <form id="news-editor-form" class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-3">
+        <input id="edit-news-id" type="hidden" />
+        <div class="grid sm:grid-cols-12 gap-3">
+          <input id="edit-news-title" type="text" required placeholder="公告標題" class="sm:col-span-6 bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500" />
+          <select id="edit-news-category" class="sm:col-span-3 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+            <option value="important">重要公告</option>
+            <option value="update">路線更新</option>
+            <option value="event">活動通知</option>
+          </select>
+          <input id="edit-news-date" type="date" required class="sm:col-span-3 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500" />
+        </div>
+        <textarea id="edit-news-content" rows="3" required placeholder="輸入公告內容..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500"></textarea>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+            <input id="edit-news-pinned" type="checkbox" class="rounded bg-slate-900 border-slate-700" /> 置頂顯示
+          </label>
+          <button id="save-news-btn" type="submit" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm px-5 py-2 rounded-xl transition">
+            儲存公告
+          </button>
+        </div>
+      </form>
+
+      <div id="news-editor-list" class="space-y-2.5"></div>
+    </div>
+
     <!-- 手動修改路線圖 -->
     <div id="roadmap-editor" class="glass-card rounded-2xl p-6 border-amber-500/30 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
@@ -358,7 +367,7 @@
         <h3 class="text-lg font-bold text-white mb-1 flex items-center gap-2">
           <i class="fa-solid fa-user-plus text-amber-400"></i> 建立管理員帳號
         </h3>
-        <p class="text-xs text-slate-400 mb-4">新增可登入本後台的管理員或教官帳號（儲存於此瀏覽器 localStorage）</p>
+        <p class="text-xs text-slate-400 mb-4">新增可登入本後台的管理員或教官帳號（搭配 Supabase 雲端同步）</p>
         <form id="create-admin-form" class="space-y-3">
           <div class="grid sm:grid-cols-2 gap-3">
             <input id="new-admin-user" type="text" required placeholder="新帳號（例：instructor01）" class="bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" />
@@ -459,8 +468,163 @@
   </footer>
 
   <script>
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
     // =========================================
-    // 0. 路線圖資料與手動編輯器
+    // 0A. 官方公告管理（新增／修改／刪除／置頂）
+    // =========================================
+    const NEWS_KEY = 'frs_announcements_v1';
+    const NEWS_META = {
+      important: { label: '重要公告', color: 0xef4444, badgeClass: 'bg-red-500/20 text-red-400 border-red-500/30' },
+      update: { label: '路線更新', color: 0x10b981, badgeClass: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' },
+      event: { label: '活動通知', color: 0xf59e0b, badgeClass: 'bg-amber-500/20 text-amber-400 border-amber-500/30' }
+    };
+    const DEFAULT_NEWS = [
+      { id: 'n-1', category: 'important', pinned: true, date: '2026-12-26', title: '自由鐵路模擬器官方網站與駕駛員考核上線！', content: '本網站已整合官方公告、可手動編輯的路線圖、實習駕駛員資格考核（筆試 20 題＋實作評分）及管理員帳號建立功能。', syncedDC: false },
+      { id: 'n-2', category: 'update', pinned: false, date: '2026-12-20', title: '主線號誌系統與車站月台資訊調整', content: '已最佳化各主要停靠站的發車號誌時序，請各位司機員於出站前務必確認號誌顯示狀態。', syncedDC: false },
+      { id: 'n-3', category: 'event', pinned: false, date: '2026-12-15', title: '週末聯合調度運行活動開放報名', content: '欲參與本次聯合運行活動的駕駛員與調度員，請密切留意 Discord 伺服器內的排班公告。', syncedDC: false }
+    ];
+
+    let activeNewsFilter = 'all';
+
+    function getNews() {
+      try {
+        const raw = localStorage.getItem(NEWS_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_NEWS));
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : JSON.parse(JSON.stringify(DEFAULT_NEWS));
+      } catch (_) {
+        return JSON.parse(JSON.stringify(DEFAULT_NEWS));
+      }
+    }
+
+    function saveNews(list) {
+      localStorage.setItem(NEWS_KEY, JSON.stringify(list));
+      renderAnnouncements();
+      renderNewsEditor();
+    }
+
+    function renderAnnouncements() {
+      const container = document.getElementById('news-list');
+      if (!container) return;
+      const list = getNews()
+        .slice()
+        .sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)))
+        .filter(item => activeNewsFilter === 'all' || item.category === activeNewsFilter);
+
+      if (!list.length) {
+        container.innerHTML = '<div class="glass-card rounded-2xl p-6 text-center text-sm text-slate-400">此分類目前沒有公告</div>';
+        return;
+      }
+
+      container.innerHTML = list.map(item => {
+        const meta = NEWS_META[item.category] || NEWS_META.event;
+        return `
+          <article class="news-item glass-card rounded-2xl p-5 hover:border-amber-500/40 transition ${item.pinned ? 'border-amber-500/40' : ''}">
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              ${item.pinned ? '<span class="px-2.5 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">置頂</span>' : ''}
+              <span class="px-2.5 py-0.5 rounded text-xs font-bold border ${meta.badgeClass}">${meta.label}</span>
+              <span class="text-xs text-slate-400">${escapeHTML(item.date)}</span>
+              ${item.syncedDC ? '<span class="text-[11px] text-indigo-400 ml-auto"><i class="fa-brands fa-discord"></i> 已同步至 DC</span>' : ''}
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">${escapeHTML(item.title)}</h3>
+            <p class="text-sm text-slate-300 leading-relaxed whitespace-pre-line">${escapeHTML(item.content)}</p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderNewsEditor() {
+      const editorList = document.getElementById('news-editor-list');
+      if (!editorList) return;
+      const list = getNews().slice().sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
+
+      editorList.innerHTML = list.map(item => {
+        const meta = NEWS_META[item.category] || NEWS_META.event;
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-xl px-4 py-3 text-xs">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                ${item.pinned ? '<span class="text-amber-300 font-bold">[置頂]</span>' : ''}
+                <span class="px-2 py-0.5 rounded border ${meta.badgeClass}">${meta.label}</span>
+                <span class="text-slate-400">${escapeHTML(item.date)}</span>
+              </div>
+              <div class="font-bold text-white truncate">${escapeHTML(item.title)}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="editNews('${item.id}')" class="bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 px-3 py-1.5 rounded-lg font-semibold">修改</button>
+              <button type="button" onclick="deleteNews('${item.id}')" class="bg-red-500/15 hover:bg-red-500/25 text-red-400 border border-red-500/30 px-3 py-1.5 rounded-lg font-semibold">刪除</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function resetNewsForm() {
+      document.getElementById('edit-news-id').value = '';
+      document.getElementById('edit-news-title').value = '';
+      document.getElementById('edit-news-category').value = 'important';
+      document.getElementById('edit-news-date').value = new Date().toISOString().split('T')[0];
+      document.getElementById('edit-news-content').value = '';
+      document.getElementById('edit-news-pinned').checked = false;
+      document.getElementById('save-news-btn').textContent = '儲存公告';
+    }
+
+    function editNews(id) {
+      const target = getNews().find(n => n.id === id);
+      if (!target) return;
+      document.getElementById('edit-news-id').value = target.id;
+      document.getElementById('edit-news-title').value = target.title;
+      document.getElementById('edit-news-category').value = target.category;
+      document.getElementById('edit-news-date').value = target.date;
+      document.getElementById('edit-news-content').value = target.content;
+      document.getElementById('edit-news-pinned').checked = Boolean(target.pinned);
+      document.getElementById('save-news-btn').textContent = '更新這則公告';
+      document.getElementById('news-editor-form').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function deleteNews(id) {
+      if (!confirm('確定要刪除這則公告嗎？')) return;
+      saveNews(getNews().filter(n => n.id !== id));
+      if (document.getElementById('edit-news-id').value === id) resetNewsForm();
+    }
+
+    document.getElementById('news-editor-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('edit-news-id').value;
+      const payload = {
+        id: id || 'n-' + Date.now(),
+        title: document.getElementById('edit-news-title').value.trim(),
+        category: document.getElementById('edit-news-category').value,
+        date: document.getElementById('edit-news-date').value || new Date().toISOString().split('T')[0],
+        content: document.getElementById('edit-news-content').value.trim(),
+        pinned: document.getElementById('edit-news-pinned').checked,
+        syncedDC: false
+      };
+      const list = getNews();
+      if (id) {
+        const idx = list.findIndex(n => n.id === id);
+        if (idx !== -1) list[idx] = { ...list[idx], ...payload };
+      } else {
+        list.unshift(payload);
+      }
+      saveNews(list);
+      resetNewsForm();
+      alert(id ? '已更新公告！' : '已新增公告！');
+    });
+
+    function jumpToNewsEditor() { document.getElementById('news-editor')?.scrollIntoView({ behavior: 'smooth' }); }
+    resetNewsForm();
+    renderAnnouncements();
+
+    // =========================================
+    // 0B. 路線圖資料與手動編輯器
     // =========================================
     const ROADMAP_KEY = 'frs_roadmap_routes_v1';
     const ROUTE_THEMES = {
@@ -470,14 +634,12 @@
       rose: { badge: 'bg-rose-500 text-white', line: 'bg-rose-500', dot: 'bg-rose-400', border: 'border-rose-500', note: 'text-rose-400' },
       violet: { badge: 'bg-violet-500 text-white', line: 'bg-violet-500', dot: 'bg-violet-400', border: 'border-violet-500', note: 'text-violet-400' }
     };
-
     const STATUS_STYLES = {
       operating: { label: '● 正常營運', cls: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' },
       testing: { label: '● 建設／測試中', cls: 'bg-amber-500/20 text-amber-400 border-amber-500/30' },
       planned: { label: '● 規劃中', cls: 'bg-slate-700/60 text-slate-300 border-slate-600' },
       suspended: { label: '● 暫停營運', cls: 'bg-red-500/20 text-red-400 border-red-500/30' }
     };
-
     const DEFAULT_ROUTES = [
       {
         id: 'route-a', code: '主線 A', name: '中央幹線（北站 — 南站）', theme: 'amber', status: 'operating',
@@ -500,34 +662,16 @@
       }
     ];
 
-    function escapeHTML(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function cloneDefaultRoutes() {
-      return JSON.parse(JSON.stringify(DEFAULT_ROUTES));
-    }
-
+    function cloneDefaultRoutes() { return JSON.parse(JSON.stringify(DEFAULT_ROUTES)); }
     function getRoutes() {
       try {
         const raw = localStorage.getItem(ROADMAP_KEY);
         if (!raw) return cloneDefaultRoutes();
         const parsed = JSON.parse(raw);
         return Array.isArray(parsed) && parsed.length ? parsed : cloneDefaultRoutes();
-      } catch (_) {
-        return cloneDefaultRoutes();
-      }
+      } catch (_) { return cloneDefaultRoutes(); }
     }
-
-    function saveRoutes(routes) {
-      localStorage.setItem(ROADMAP_KEY, JSON.stringify(routes));
-      renderRoadmap();
-      renderRoadmapEditor();
-    }
+    function saveRoutes(routes) { localStorage.setItem(ROADMAP_KEY, JSON.stringify(routes)); renderRoadmap(); renderRoadmapEditor(); }
 
     function renderRoadmap() {
       const container = document.getElementById('roadmap-container');
@@ -544,7 +688,6 @@
             <span class="text-[10px] ${s.major ? theme.note : 'text-slate-400'} whitespace-nowrap">${escapeHTML(s.note || '停靠站')}</span>
           </div>
         `).join('');
-
         return `
           <div class="glass-card rounded-2xl p-6">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
@@ -569,7 +712,6 @@
       const editorList = document.getElementById('roadmap-editor-list');
       if (!editorList) return;
       const routes = getRoutes();
-
       editorList.innerHTML = routes.map((route, rIdx) => {
         const stationRows = (route.stations || []).map((st, sIdx) => `
           <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
@@ -584,7 +726,6 @@
             <button type="button" onclick="deleteStation(${rIdx}, ${sIdx})" title="刪站" class="text-red-400 hover:text-red-300 px-1.5 py-1"><i class="fa-solid fa-trash text-xs"></i></button>
           </div>
         `).join('');
-
         return `
           <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-3">
             <div class="grid sm:grid-cols-12 gap-2.5 items-center">
@@ -616,58 +757,24 @@
 
     function addRoute() {
       const routes = getRoutes();
-      routes.push({
-        id: 'route-' + Date.now(), code: `路線 ${routes.length + 1}`, name: '新路線（起點 — 終點）',
-        theme: 'emerald', status: 'planned',
-        stations: [{ name: '起點站', note: '起點', major: true }, { name: '終點站', note: '終點', major: true }]
-      });
+      routes.push({ id: 'route-' + Date.now(), code: `路線 ${routes.length + 1}`, name: '新路線（起點 — 終點）', theme: 'emerald', status: 'planned', stations: [{ name: '起點站', note: '起點', major: true }, { name: '終點站', note: '終點', major: true }] });
       saveRoutes(routes);
     }
-    function deleteRoute(rIdx) {
-      const routes = getRoutes();
-      if (routes.length <= 1) return alert('至少需要保留一條路線。');
-      routes.splice(rIdx, 1);
-      saveRoutes(routes);
-    }
+    function deleteRoute(rIdx) { const routes = getRoutes(); if (routes.length <= 1) return alert('至少需要保留一條路線。'); routes.splice(rIdx, 1); saveRoutes(routes); }
     function updateRoute(rIdx, field, value) { const routes = getRoutes(); routes[rIdx][field] = value; saveRoutes(routes); }
     function addStation(rIdx) { const routes = getRoutes(); routes[rIdx].stations.push({ name: '新車站', note: '一般停靠', major: false }); saveRoutes(routes); }
     function updateStation(rIdx, sIdx, field, value) { const routes = getRoutes(); routes[rIdx].stations[sIdx][field] = value; saveRoutes(routes); }
-    function moveStation(rIdx, sIdx, delta) {
-      const routes = getRoutes(); const stations = routes[rIdx].stations; const target = sIdx + delta;
-      if (target < 0 || target >= stations.length) return;
-      [stations[sIdx], stations[target]] = [stations[target], stations[sIdx]];
-      saveRoutes(routes);
-    }
-    function deleteStation(rIdx, sIdx) {
-      const routes = getRoutes();
-      if (routes[rIdx].stations.length <= 1) return alert('每條路線至少需要保留一個站點。');
-      routes[rIdx].stations.splice(sIdx, 1);
-      saveRoutes(routes);
-    }
-    function downloadJSON(filename, data) {
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = filename; a.click();
-      URL.revokeObjectURL(url);
-    }
+    function moveStation(rIdx, sIdx, delta) { const routes = getRoutes(); const stations = routes[rIdx].stations; const target = sIdx + delta; if (target < 0 || target >= stations.length) return; [stations[sIdx], stations[target]] = [stations[target], stations[sIdx]]; saveRoutes(routes); }
+    function deleteStation(rIdx, sIdx) { const routes = getRoutes(); if (routes[rIdx].stations.length <= 1) return alert('每條路線至少需要保留一個站點。'); routes[rIdx].stations.splice(sIdx, 1); saveRoutes(routes); }
+    function downloadJSON(filename, data) { const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = filename; a.click(); URL.revokeObjectURL(url); }
     function exportRoadmapJSON() { downloadJSON('free-railway-sim-roadmap.json', getRoutes()); }
     function importRoadmapJSON(event) {
       const file = event.target.files?.[0]; if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(String(reader.result));
-          if (!Array.isArray(parsed) || !parsed.length) throw new Error();
-          saveRoutes(parsed); alert('已匯入並更新路線圖！');
-        } catch (_) { alert('JSON 格式錯誤，無法匯入。'); }
-      };
+      reader.onload = () => { try { const parsed = JSON.parse(String(reader.result)); if (!Array.isArray(parsed) || !parsed.length) throw new Error(); saveRoutes(parsed); alert('已匯入並更新路線圖！'); } catch (_) { alert('JSON 格式錯誤，無法匯入。'); } };
       reader.readAsText(file); event.target.value = '';
     }
-    function resetRoadmapDefault() {
-      if (!confirm('確定要將路線圖恢復為預設值嗎？')) return;
-      saveRoutes(cloneDefaultRoutes());
-    }
+    function resetRoadmapDefault() { if (!confirm('確定要將路線圖恢復為預設值嗎？')) return; saveRoutes(cloneDefaultRoutes()); }
     function jumpToRoadmapEditor() { document.getElementById('roadmap-editor')?.scrollIntoView({ behavior: 'smooth' }); }
     renderRoadmap();
 
@@ -715,123 +822,126 @@
 
     let remainingSec = 30 * 60;
     const timerEl = document.getElementById('exam-timer');
-    setInterval(() => {
-      if (remainingSec > 0) remainingSec--;
-      timerEl.textContent = `${String(Math.floor(remainingSec / 60)).padStart(2, '0')}:${String(remainingSec % 60).padStart(2, '0')}`;
-    }, 1000);
-
+    setInterval(() => { if (remainingSec > 0) remainingSec--; timerEl.textContent = `${String(Math.floor(remainingSec / 60)).padStart(2, '0')}:${String(remainingSec % 60).padStart(2, '0')}`; }, 1000);
     function resetExam() { document.getElementById('exam-form').reset(); document.getElementById('exam-result').textContent = '尚未交卷'; remainingSec = 30 * 60; }
     function getVerdict(score) { if (score >= 90) return '優良通過'; if (score >= 80) return '合格通過'; if (score >= 60) return '補考'; return '不合格'; }
 
     // =========================================
-    // 2. 管理員帳號管理（含匯出／匯入 JSON）
+    // 2. 管理員帳號管理（Supabase 雲端 + 本地備援）
     // =========================================
+    const SUPABASE_URL = 'https://你的專案ID.supabase.co';
+    const SUPABASE_ANON_KEY = '你的_PUBLISHABLE_或_ANON_KEY';
+    const sbClient = (!SUPABASE_URL.includes('你的專案ID') && window.supabase)
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
     const CUSTOM_ADMINS_KEY = 'frs_custom_admins';
     const DEFAULT_ADMINS = [{ user: 'admin', pass: 'frs2026', name: '總管理員', role: '系統管理員', locked: true }];
 
-    function getCustomAdmins() {
-      try {
-        const list = JSON.parse(localStorage.getItem(CUSTOM_ADMINS_KEY) || '[]');
-        return Array.isArray(list) ? list : [];
-      } catch (_) { return []; }
+    function getLocalCustomAdmins() {
+      try { const list = JSON.parse(localStorage.getItem(CUSTOM_ADMINS_KEY) || '[]'); return Array.isArray(list) ? list : []; } catch (_) { return []; }
     }
-    function saveCustomAdmins(list) { localStorage.setItem(CUSTOM_ADMINS_KEY, JSON.stringify(list)); }
-    function getAdmins() { return [...DEFAULT_ADMINS, ...getCustomAdmins()]; }
+    function saveLocalCustomAdmins(list) { localStorage.setItem(CUSTOM_ADMINS_KEY, JSON.stringify(list)); }
+
+    async function fetchAdminsCloud() {
+      if (!sbClient) return [...DEFAULT_ADMINS, ...getLocalCustomAdmins()];
+      const { data, error } = await sbClient.rpc('frs_list_admins');
+      if (error) throw error;
+      return (data || []).map(acc => ({ user: acc.username, name: acc.display_name, role: acc.role, locked: Boolean(acc.locked) }));
+    }
 
     function showAdminMsg(text, ok = true) {
       const msgEl = document.getElementById('create-admin-msg');
-      msgEl.className = ok
-        ? 'text-xs rounded-lg px-3 py-2 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-        : 'text-xs rounded-lg px-3 py-2 bg-red-500/20 text-red-400 border border-red-500/30';
-      msgEl.textContent = text;
-      msgEl.classList.remove('hidden');
+      msgEl.className = ok ? 'text-xs rounded-lg px-3 py-2 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'text-xs rounded-lg px-3 py-2 bg-red-500/20 text-red-400 border border-red-500/30';
+      msgEl.textContent = text; msgEl.classList.remove('hidden');
     }
 
-    function exportAdminsJSON() {
-      const custom = getCustomAdmins();
-      if (!custom.length) return showAdminMsg('目前沒有可匯出的自建管理員帳號。', false);
-      downloadJSON('free-railway-sim-admins.json', custom);
-      showAdminMsg(`✅ 已匯出 ${custom.length} 組自建管理員帳號 JSON。`, true);
+    async function exportAdminsJSON() {
+      try {
+        const admins = await fetchAdminsCloud();
+        const customOnly = admins.filter(acc => !acc.locked);
+        if (!customOnly.length) return showAdminMsg('目前沒有可匯出的自建管理員帳號。', false);
+        const exportData = customOnly.map(acc => ({ user: acc.user, name: acc.name, role: acc.role, pass: sbClient ? '' : (acc.pass || '') }));
+        downloadJSON('free-railway-sim-admins.json', exportData);
+        showAdminMsg(`✅ 已匯出 ${exportData.length} 組自建管理員帳號 JSON。`, true);
+      } catch (err) { showAdminMsg(`❌ 匯出失敗：${err.message}`, false); }
     }
 
     function importAdminsJSON(event) {
       const file = event.target.files?.[0]; if (!file) return;
       const mode = document.getElementById('admin-import-mode')?.value || 'merge';
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = async () => {
         try {
           const raw = JSON.parse(String(reader.result));
           const list = Array.isArray(raw) ? raw : raw?.customAdmins;
-          if (!Array.isArray(list)) throw new Error();
+          if (!Array.isArray(list)) throw new Error('JSON 格式不正確');
+          const cleaned = list.map(a => ({ user: String(a?.user || '').trim(), pass: String(a?.pass || ''), name: String(a?.name || '').trim(), role: String(a?.role || '站務管理員').trim() })).filter(a => a.user && a.pass && a.name && a.user !== 'admin');
+          if (!cleaned.length) return showAdminMsg('❌ 沒有可匯入的有效帳號（需含 user、name、pass）。', false);
 
-          const cleaned = list
-            .map(a => ({
-              user: String(a?.user || '').trim(),
-              pass: String(a?.pass || ''),
-              name: String(a?.name || '').trim(),
-              role: String(a?.role || '站務管理員').trim(),
-              locked: false
-            }))
-            .filter(a => a.user && a.pass && a.name && a.user !== 'admin');
+          if (!sbClient) {
+            const next = mode === 'replace' ? cleaned : Array.from(new Map([...getLocalCustomAdmins(), ...cleaned].map(a => [a.user, a])).values());
+            saveLocalCustomAdmins(next);
+            renderAdminsList();
+            return showAdminMsg(`✅ 已匯入 ${next.length} 組本機管理員帳號。`, true);
+          }
 
           if (mode === 'replace') {
-            saveCustomAdmins(cleaned);
-            renderAdminsList();
-            showAdminMsg(`✅ 已覆蓋還原 ${cleaned.length} 組管理員帳號。`, true);
-          } else {
-            const current = getCustomAdmins();
-            const map = new Map(current.map(a => [a.user, a]));
-            let added = 0;
-            for (const item of cleaned) {
-              if (!map.has(item.user)) added++;
-              map.set(item.user, item);
-            }
-            const merged = Array.from(map.values());
-            saveCustomAdmins(merged);
-            renderAdminsList();
-            showAdminMsg(`✅ 已合併匯入（新增 ${added} 組，共 ${merged.length} 組自建帳號）。`, true);
+            const current = await fetchAdminsCloud();
+            for (const acc of current) { if (!acc.locked) await sbClient.rpc('frs_delete_admin', { p_username: acc.user }); }
           }
-        } catch (_) {
-          showAdminMsg('❌ JSON 格式錯誤，請確認檔案為管理員帳號備份格式。', false);
-        }
+          let added = 0, skipped = 0;
+          for (const acc of cleaned) {
+            const { error } = await sbClient.rpc('frs_create_admin', { p_username: acc.user, p_password: acc.pass, p_display_name: acc.name, p_role: acc.role });
+            if (error) {
+              if (mode === 'merge' && (error.message?.toLowerCase().includes('duplicate') || error.code === '23505')) skipped++;
+              else throw error;
+            } else added++;
+          }
+          await renderAdminsList();
+          showAdminMsg(`✅ 雲端匯入完成：新增 ${added} 組${skipped ? `，略過重複 ${skipped} 組` : ''}。`, true);
+        } catch (err) { showAdminMsg(`❌ 匯入失敗：${err.message}`, false); }
       };
-      reader.readAsText(file);
-      event.target.value = '';
+      reader.readAsText(file); event.target.value = '';
     }
 
-    function renderAdminsList() {
-      const listEl = document.getElementById('admin-accounts-list');
-      if (!listEl) return;
-      listEl.innerHTML = getAdmins().map(acc => `
-        <div class="flex items-center justify-between bg-slate-950/70 border border-slate-800 rounded-lg px-3 py-2">
-          <div>
-            <span class="font-semibold text-white">${escapeHTML(acc.name)}</span>
-            <span class="text-slate-400 ml-2">(${escapeHTML(acc.user)})</span>
-            <span class="text-amber-400 ml-2">・${escapeHTML(acc.role)}</span>
+    async function renderAdminsList() {
+      const listEl = document.getElementById('admin-accounts-list'); if (!listEl) return;
+      try {
+        const admins = await fetchAdminsCloud();
+        listEl.innerHTML = admins.map(acc => `
+          <div class="flex items-center justify-between bg-slate-950/70 border border-slate-800 rounded-lg px-3 py-2">
+            <div><span class="font-semibold text-white">${escapeHTML(acc.name)}</span><span class="text-slate-400 ml-2">(${escapeHTML(acc.user)})</span><span class="text-amber-400 ml-2">・${escapeHTML(acc.role)}</span></div>
+            ${acc.locked ? '<span class="text-slate-500">預設</span>' : `<button onclick="deleteAdmin('${escapeHTML(acc.user)}')" class="text-red-400 hover:underline">刪除</button>`}
           </div>
-          ${acc.locked ? '<span class="text-slate-500">預設</span>' : `<button onclick="deleteAdmin('${escapeHTML(acc.user)}')" class="text-red-400 hover:underline">刪除</button>`}
-        </div>
-      `).join('');
+        `).join('');
+      } catch (err) { listEl.innerHTML = `<div class="text-red-400">讀取帳號失敗：${escapeHTML(err.message)}</div>`; }
     }
 
-    function deleteAdmin(username) {
-      saveCustomAdmins(getCustomAdmins().filter(a => a.user !== username));
-      renderAdminsList();
+    async function deleteAdmin(username) {
+      if (!sbClient) { saveLocalCustomAdmins(getLocalCustomAdmins().filter(a => a.user !== username)); return renderAdminsList(); }
+      const { error } = await sbClient.rpc('frs_delete_admin', { p_username: username });
+      if (error) return showAdminMsg(`❌ 刪除失敗：${error.message}`, false);
+      await renderAdminsList();
     }
 
-    document.getElementById('create-admin-form').addEventListener('submit', (e) => {
+    document.getElementById('create-admin-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const user = document.getElementById('new-admin-user').value.trim();
       const pass = document.getElementById('new-admin-pass').value;
       const name = document.getElementById('new-admin-name').value.trim();
       const role = document.getElementById('new-admin-role').value;
-      if (getAdmins().some(a => a.user === user)) return showAdminMsg('❌ 此帳號已存在，請換一個帳號名稱。', false);
-      const custom = getCustomAdmins();
-      custom.push({ user, pass, name, role, locked: false });
-      saveCustomAdmins(custom);
-      e.target.reset();
-      renderAdminsList();
-      showAdminMsg(`✅ 已建立管理員帳號「${name} (${user})」。`, true);
+      if (!sbClient) {
+        const all = [...DEFAULT_ADMINS, ...getLocalCustomAdmins()];
+        if (all.some(a => a.user === user)) return showAdminMsg('❌ 此帳號已存在。', false);
+        saveLocalCustomAdmins([...getLocalCustomAdmins(), { user, pass, name, role, locked: false }]);
+        e.target.reset(); renderAdminsList();
+        return showAdminMsg(`✅ 已建立本機帳號「${name} (${user})」。`, true);
+      }
+      const { error } = await sbClient.rpc('frs_create_admin', { p_username: user, p_password: pass, p_display_name: name, p_role: role });
+      if (error) return showAdminMsg(error.code === '23505' ? '❌ 此帳號已存在。' : `❌ 建立失敗：${error.message}`, false);
+      e.target.reset(); await renderAdminsList();
+      showAdminMsg(`✅ 已建立雲端帳號「${name} (${user})」。`, true);
     });
 
     function openLoginModal() { document.getElementById('login-error').classList.add('hidden'); document.getElementById('login-modal').classList.remove('hidden'); }
@@ -844,26 +954,34 @@
       const badge = document.getElementById('admin-badge');
       const navLink = document.getElementById('nav-admin-link');
       const quickEditBtn = document.getElementById('quick-edit-roadmap-btn');
+      const quickNewsBtn = document.getElementById('quick-edit-news-btn');
       if (adminLabel) {
         panel.classList.remove('hidden'); loginBtn.classList.add('hidden'); logoutBtn.classList.remove('hidden');
-        badge.classList.remove('hidden'); navLink.classList.remove('hidden'); quickEditBtn.classList.remove('hidden');
+        badge.classList.remove('hidden'); navLink.classList.remove('hidden'); quickEditBtn.classList.remove('hidden'); quickNewsBtn.classList.remove('hidden');
         document.getElementById('admin-name-display').textContent = adminLabel;
-        renderRoadmapEditor(); renderAdminsList(); renderExamRecords();
+        renderNewsEditor(); renderRoadmapEditor(); renderAdminsList(); renderExamRecords();
       } else {
         panel.classList.add('hidden'); loginBtn.classList.remove('hidden'); logoutBtn.classList.add('hidden');
-        badge.classList.add('hidden'); navLink.classList.add('hidden'); quickEditBtn.classList.add('hidden');
+        badge.classList.add('hidden'); navLink.classList.add('hidden'); quickEditBtn.classList.add('hidden'); quickNewsBtn.classList.add('hidden');
       }
     }
 
     const savedAdmin = sessionStorage.getItem('frs_admin_name');
     if (savedAdmin) applyAdminUI(savedAdmin);
 
-    document.getElementById('login-form').addEventListener('submit', (e) => {
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const user = document.getElementById('login-user').value.trim();
       const pass = document.getElementById('login-pass').value;
       const errEl = document.getElementById('login-error');
-      const found = getAdmins().find(acc => acc.user === user && acc.pass === pass);
+      errEl.classList.add('hidden');
+      let found = null;
+      if (!sbClient) {
+        found = [...DEFAULT_ADMINS, ...getLocalCustomAdmins()].find(acc => acc.user === user && acc.pass === pass);
+      } else {
+        const { data, error } = await sbClient.rpc('frs_verify_admin', { p_username: user, p_password: pass });
+        if (!error && Array.isArray(data) && data[0]) found = { name: data[0].display_name, role: data[0].role };
+      }
       if (!found) { errEl.textContent = '❌ 帳號或密碼錯誤，請重新確認！'; errEl.classList.remove('hidden'); return; }
       const label = `${found.name}（${found.role}）`;
       sessionStorage.setItem('frs_admin_name', label);
@@ -893,13 +1011,7 @@
       document.getElementById('exam-result').innerHTML = `筆試得分：<span class="text-amber-400">${writtenScore} / 100</span>（答對 ${correct}/20 題）｜目前狀態：${getVerdict(writtenScore)}（待實作考核）`;
       if (webhook) {
         try {
-          await fetch(webhook, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              username: '自由鐵路模擬器｜考核中心',
-              embeds: [{ title: '📝 實習駕駛員筆試成績通報', color: writtenScore >= 80 ? 0x10b981 : 0xf59e0b, fields: [{ name: '考生', value: name, inline: true }, { name: '筆試成績', value: `${writtenScore} 分 (${correct}/20)`, inline: true }, { name: '監考教官', value: instructor, inline: true }] }]
-            })
-          });
+          await fetch(webhook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: '自由鐵路模擬器｜考核中心', embeds: [{ title: '📝 實習駕駛員筆試成績通報', color: writtenScore >= 80 ? 0x10b981 : 0xf59e0b, fields: [{ name: '考生', value: name, inline: true }, { name: '筆試成績', value: `${writtenScore} 分 (${correct}/20)`, inline: true }, { name: '監考教官', value: instructor, inline: true }] }] }) });
         } catch (_) {}
       }
       renderExamRecords();
@@ -911,38 +1023,15 @@
       if (!records.length) { tbody.innerHTML = '<tr><td colspan="6" class="py-4 text-center text-slate-500">尚無考核紀錄</td></tr>'; return; }
       tbody.innerHTML = records.map(r => {
         const avg = r.practicalScore === null ? null : Math.round((r.writtenScore + r.practicalScore) / 2);
-        return `
-          <tr>
-            <td class="py-2.5 pr-3 font-semibold text-white">${escapeHTML(r.name)}</td>
-            <td class="py-2.5 pr-3">${r.writtenScore}</td>
-            <td class="py-2.5 pr-3"><input type="number" min="0" max="100" value="${r.practicalScore ?? ''}" placeholder="0-100" onchange="updatePractical(${r.id}, this.value)" class="w-20 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-white" /></td>
-            <td class="py-2.5 pr-3">${avg === null ? '-' : avg}</td>
-            <td class="py-2.5 pr-3 font-semibold text-amber-400">${avg === null ? '待實作評分' : getVerdict(avg)}</td>
-            <td class="py-2.5 text-right space-x-2">
-              ${r.webhook ? `<button onclick="pushScoreDC(${r.id})" class="text-indigo-400 hover:underline">推播 DC</button>` : ''}
-              <button onclick="deleteRecord(${r.id})" class="text-red-400 hover:underline">刪除</button>
-            </td>
-          </tr>
-        `;
+        return `<tr><td class="py-2.5 pr-3 font-semibold text-white">${escapeHTML(r.name)}</td><td class="py-2.5 pr-3">${r.writtenScore}</td><td class="py-2.5 pr-3"><input type="number" min="0" max="100" value="${r.practicalScore ?? ''}" placeholder="0-100" onchange="updatePractical(${r.id}, this.value)" class="w-20 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-white" /></td><td class="py-2.5 pr-3">${avg === null ? '-' : avg}</td><td class="py-2.5 pr-3 font-semibold text-amber-400">${avg === null ? '待實作評分' : getVerdict(avg)}</td><td class="py-2.5 text-right space-x-2">${r.webhook ? `<button onclick="pushScoreDC(${r.id})" class="text-indigo-400 hover:underline">推播 DC</button>` : ''}<button onclick="deleteRecord(${r.id})" class="text-red-400 hover:underline">刪除</button></td></tr>`;
       }).join('');
     }
-
-    function updatePractical(id, val) {
-      const num = val === '' ? null : Math.max(0, Math.min(100, Number(val)));
-      saveRecords(getRecords().map(r => r.id === id ? { ...r, practicalScore: num } : r));
-      renderExamRecords();
-    }
+    function updatePractical(id, val) { const num = val === '' ? null : Math.max(0, Math.min(100, Number(val))); saveRecords(getRecords().map(r => r.id === id ? { ...r, practicalScore: num } : r)); renderExamRecords(); }
     function deleteRecord(id) { saveRecords(getRecords().filter(r => r.id !== id)); renderExamRecords(); }
     async function pushScoreDC(id) {
       const rec = getRecords().find(r => r.id === id); if (!rec || !rec.webhook) return;
       const avg = rec.practicalScore === null ? rec.writtenScore : Math.round((rec.writtenScore + rec.practicalScore) / 2);
-      await fetch(rec.webhook, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          username: '自由鐵路模擬器｜考核中心',
-          embeds: [{ title: '🚆 實習駕駛員考核最終結果', color: avg >= 80 ? 0x10b981 : 0xef4444, fields: [{ name: '考生', value: rec.name, inline: true }, { name: '筆試', value: `${rec.writtenScore} 分`, inline: true }, { name: '實作', value: rec.practicalScore === null ? '未評分' : `${rec.practicalScore} 分`, inline: true }, { name: '判定結果', value: getVerdict(avg), inline: true }] }]
-        })
-      });
+      await fetch(rec.webhook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: '自由鐵路模擬器｜考核中心', embeds: [{ title: '🚆 實習駕駛員考核最終結果', color: avg >= 80 ? 0x10b981 : 0xef4444, fields: [{ name: '考生', value: rec.name, inline: true }, { name: '筆試', value: `${rec.writtenScore} 分`, inline: true }, { name: '實作', value: rec.practicalScore === null ? '未評分' : `${rec.practicalScore} 分`, inline: true }, { name: '判定結果', value: getVerdict(avg), inline: true }] }] }) });
       alert('已推播考核結果至 Discord！');
     }
 
@@ -950,9 +1039,10 @@
     // 4. 公告篩選與 Discord Webhook
     // =========================================
     function filterNews(cat, btn) {
+      activeNewsFilter = cat;
       document.querySelectorAll('.filter-btn').forEach(b => { b.classList.remove('bg-amber-500', 'text-slate-950'); b.classList.add('bg-slate-800', 'text-slate-300'); });
       btn.classList.remove('bg-slate-800', 'text-slate-300'); btn.classList.add('bg-amber-500', 'text-slate-950');
-      document.querySelectorAll('.news-item').forEach(item => item.classList.toggle('hidden', cat !== 'all' && item.dataset.category !== cat));
+      renderAnnouncements();
     }
 
     document.getElementById('dc-form').addEventListener('submit', async (e) => {
@@ -965,25 +1055,15 @@
       const pingEveryone = document.getElementById('ping-everyone').checked;
       const btn = document.getElementById('send-btn');
       const status = document.getElementById('status-msg');
-      const meta = {
-        important: { label: '重要公告', color: 0xef4444, badgeClass: 'bg-red-500/20 text-red-400 border-red-500/30' },
-        update: { label: '路線更新', color: 0x10b981, badgeClass: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' },
-        event: { label: '活動通知', color: 0xf59e0b, badgeClass: 'bg-amber-500/20 text-amber-400 border-amber-500/30' }
-      }[category];
+      const meta = NEWS_META[category] || NEWS_META.event;
       const today = new Date().toISOString().split('T')[0];
       btn.disabled = true; btn.textContent = '發送中...'; status.classList.add('hidden');
       try {
-        const res = await fetch(url, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ username: '自由鐵路模擬器｜官方公告', content: pingEveryone ? '@everyone' : undefined, embeds: [{ title: `【${meta.label}】${title}`, description: content, color: meta.color, footer: { text: `自由鐵路模擬器官方網站 • ${today}` } }] })
-        });
+        const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: '自由鐵路模擬器｜官方公告', content: pingEveryone ? '@everyone' : undefined, embeds: [{ title: `【${meta.label}】${title}`, description: content, color: meta.color, footer: { text: `自由鐵路模擬器官方網站 • ${today}` } }] }) });
         if (!res.ok) throw new Error('發送失敗，請確認 Webhook 網址');
-        const article = document.createElement('article');
-        article.dataset.category = category;
-        article.className = 'news-item glass-card rounded-2xl p-5 border-amber-500/40';
-        article.innerHTML = `<div class="flex flex-wrap items-center gap-2 mb-2"><span class="px-2.5 py-0.5 rounded text-xs font-bold border ${meta.badgeClass}">${meta.label}</span><span class="text-xs text-slate-400">${today}</span><span class="text-[11px] text-indigo-400 ml-auto"><i class="fa-brands fa-discord"></i> 已同步至 DC</span></div><h3 class="text-lg font-bold text-white mb-2"></h3><p class="text-sm text-slate-300 leading-relaxed whitespace-pre-line"></p>`;
-        article.querySelector('h3').textContent = title; article.querySelector('p').textContent = content;
-        document.getElementById('news-list').prepend(article);
+        const list = getNews();
+        list.unshift({ id: 'n-' + Date.now(), category, pinned: false, date: today, title, content, syncedDC: true });
+        saveNews(list);
         status.className = 'text-xs rounded-lg px-3 py-2 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
         status.textContent = '✅ 已成功發布到 Discord 並同步顯示於上方公告列表！';
         status.classList.remove('hidden');
